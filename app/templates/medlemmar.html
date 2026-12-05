@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Medlemmar · Saldoboken{% endblock %}
+{% block content %}
+<div class="sidhuvud"><div><h1>Medlemmar</h1><div class="under">Vilka som har åtkomst till {{ org.name }}</div></div></div>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+<div class="tabell-kort">
+  <div class="tabell-scroll">
+  <table>
+    <thead><tr><th>Person</th><th>Roll</th><th>Tvåfaktor</th><th>Medlem sedan</th><th></th></tr></thead>
+    <tbody>
+    {% for m in medlemmar %}
+    <tr>
+      <td>{{ m.user.namn or m.user.email }}{% if m.user.namn %}<div class="muted small">{{ m.user.email }}</div>{% endif %}
+        {% if m.user_id == user.id %} <span class="etikett">Du</span>{% endif %}</td>
+      <td>{% if roll == "agare" and m.user_id != user.id %}
+        <form method="post" action="/org/medlemmar/{{ m.user_id }}/roll" class="inline-form">
+          <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+          <select name="roll" aria-label="Roll för {{ m.user.email }}">
+            {% for k, namn in roller.items() %}<option value="{{ k }}" {{ 'selected' if k == m.roll }}>{{ namn }}</option>{% endfor %}
+          </select>
+          <button type="submit" class="btn btn-sm">Ändra</button>
+        </form>
+        {% else %}{{ roller[m.roll] }}{% endif %}</td>
+      <td>{% if m.user.har_tvafaktor %}<span class="etikett ok">På</span>{% else %}<span class="muted small">Av</span>{% endif %}</td>
+      <td>{{ m.skapad_at.strftime("%Y-%m-%d") if m.skapad_at else "" }}</td>
+      <td class="rad-atgarder">
+        {% if roll == "agare" and m.user_id != user.id %}
+        <form method="post" action="/org/medlemmar/{{ m.user_id }}/ta-bort" class="inline-form"
+              hx-confirm="Ta bort {{ m.user.email }} från {{ org.name }}? Personen förlorar åtkomsten direkt.">
+          <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+          <button type="submit" class="btn btn-sm btn-danger">Ta bort</button>
+        </form>
+        {% elif m.user_id == user.id %}
+        <form method="post" action="/konto/lamna/{{ org.id }}" class="inline-form"
+              hx-confirm="Lämna {{ org.name }}? Du förlorar åtkomsten direkt.">
+          <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+          <button type="submit" class="btn-link small">Lämna företaget</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<section class="card" style="margin-top:1rem">
+  <h2>Roller</h2>
+  <dl class="stack small">
+    <div><dt><b>Ägare</b></dt><dd class="muted">Allt, inklusive medlemmar, företagsinställningar och att öppna ett låst räkenskapsår.</dd></div>
+    <div><dt><b>Bokförare</b></dt><dd class="muted">All bokföring och periodslut: verifikationer, underlag, import, moms, bokslut och låsning av år.</dd></div>
+    <div><dt><b>Läsbehörig</b></dt><dd class="muted">Ser allt, inklusive rapporter, underlag och ändringsloggen, men kan inte ändra något. Passar revisorn.</dd></div>
+  </dl>
+</section>
+
+{% if roll == "agare" %}
+<section class="card">
+  <h2>Bjud in</h2>
+  {% if email_ej_verifierad %}
+  <p class="muted">Bekräfta din egen e-postadress först, så att mottagaren kan lita på att inbjudan kommer från dig.</p>
+  {% else %}
+  <form method="post" action="/org/medlemmar/bjud-in" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+    <label>E-post<input type="email" name="email" value="{{ form.email or '' }}" required></label>
+    <label>Roll
+      <select name="roll">
+        {% for k, namn in roller.items() %}<option value="{{ k }}" {{ 'selected' if k == (form.roll or 'bokforare') }}>{{ namn }}</option>{% endfor %}
+      </select></label>
+    <div class="form-fot"><button type="submit" class="btn-primary">Skicka inbjudan</button></div>
+  </form>
+  <p class="muted small">Inbjudan gäller i sju dagar och bara för den adress du anger.</p>
+  {% endif %}
+</section>
+
+{% if inbjudningar %}
+<div class="tabell-kort">
+  <div class="tabell-scroll">
+  <table>
+    <thead><tr><th>Väntande inbjudan</th><th>Roll</th><th>Skickad</th><th>Gäller till</th><th></th></tr></thead>
+    <tbody>
+    {% for i in inbjudningar %}
+    <tr>
+      <td>{{ i.email }}</td><td>{{ roller[i.roll] }}</td>
+      <td>{{ i.skapad_at.strftime("%Y-%m-%d") }}</td><td>{{ i.giltig_till.strftime("%Y-%m-%d") }}</td>
+      <td class="rad-atgarder">
+        <form method="post" action="/org/inbjudningar/{{ i.id }}/aterkalla" class="inline-form">
+          <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+          <button type="submit" class="btn-link small">Återkalla</button>
+        </form></td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+{% endif %}
+{% endif %}
+{% endblock %}

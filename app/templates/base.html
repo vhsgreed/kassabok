@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Saldoboken{% endblock %}</title>
+<!-- historyCacheSize:0 stänger htmx historikcache utan att stänga av
+     adressfältet. Annars sparas renderade sidor (balansrapport, kundregister)
+     i localStorage och ligger kvar efter utloggning. -->
+<meta name="htmx-config" content='{"includeIndicatorStyles": false, "historyCacheSize": 0}'>
+<link rel="stylesheet" href="/static/style.css">
+{% if not inga_analys %}<script defer src="https://analytics.vhsgreed.win/script.js" data-website-id="c2cd6ef4-487e-44b5-9813-a14d301619ae"></script>{% endif %}
+<script src="/static/htmx.min.js" defer></script>
+<script src="/static/app.js" defer></script>
+</head>
+<body class="{{ 'app' if user else 'public' }}"{% if user %} hx-boost="true"{% endif %}>
+{% if user %}
+<div class="shell nav-{{ nav }}">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="/dashboard">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="currentColor"/><path d="M8 15.5c.9.9 2.3 1.4 4 1.4 2 0 3.3-.9 3.3-2.3 0-3.2-7-1.6-7-5 0-1.4 1.3-2.4 3.3-2.4 1.5 0 2.7.5 3.5 1.3" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+      <span>Saldoboken</span>
+    </a>
+    <a class="btn btn-primary btn-block ny-knapp" href="/verifikationer/ny" title="Ny verifikation (N)">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      Ny verifikation
+    </a>
+    <nav class="nav" aria-label="Huvudmeny">
+      <a href="/dashboard" class="{{ 'active' if nav == 'oversikt' }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h7V4H4zM13 20h7v-9h-7zM4 20h7v-5H4zM13 9h7V4h-7z"/></svg>Översikt</a>
+      <a href="/verifikationer" class="{{ 'active' if nav in ('verifikationer', 'ny') }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/></svg>Verifikationer</a>
+      <a href="/org/bankrader" class="{{ 'active' if nav == 'bank' }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></svg>Bankrader</a>
+      <a href="/reskontra/kund" class="{{ 'active' if nav == 'reskontra_kund' }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Kundfakturor</a>
+      <a href="/reskontra/leverantor" class="{{ 'active' if nav == 'reskontra_leverantor' }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M12 11v5M10 14l2 2 2-2"/></svg>Leverantörsfakturor</a>
+      <a href="/konton" class="{{ 'active' if nav == 'konton' }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M10 10v9"/></svg>Kontoöversikt</a>
+      <a href="/rapporter" class="{{ 'active' if nav == 'rapporter' }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Rapporter</a>
+      <div class="nav-rubrik">Periodslut</div>
+      <a href="/moms" class="{{ 'active' if nav == 'moms' }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5L5 19M7 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>Moms</a>
+      <a href="/periodiseringar" class="{{ 'active' if nav == 'periodiseringar' }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h3M13 15l3 3M16 15l-3 3"/></svg>Periodiseringar</a>
+      <a href="/tillgangar" class="{{ 'active' if nav == 'tillgangar' }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Anläggningar</a>
+      <a href="/bokslut" class="{{ 'active' if nav == 'bokslut' }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Bokslut</a>
+      <div class="nav-rubrik">Företaget</div>
+      <a href="/kontoplan" class="{{ 'active' if nav == 'kontoplan' }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Kontoplan</a>
+      <a href="/org/import" class="{{ 'active' if nav == 'import' }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Import &amp; export</a>
+      <a href="/org/medlemmar" class="{{ 'active' if nav == 'medlemmar' }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>Medlemmar</a>
+      <a href="/org/logg" class="{{ 'active' if nav == 'logg' }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg>Ändringslogg</a>
+      <a href="/organisations" class="{{ 'active' if nav == 'installningar' }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>Inställningar</a>
+    </nav>
+    <div class="sidebar-fot">
+      {% if foretag_lista|length > 1 %}
+      <details class="foretagsvaljare">
+        <summary class="org-namn" title="Byt företag">{{ org.name if org else "Välj företag" }}</summary>
+        <div class="foretagslista">
+          {% for m in foretag_lista %}
+          <form method="post" action="/org/byt/{{ m.organization_id }}">
+            <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+            <button type="submit" class="btn-link{{ ' aktiv' if org and m.organization_id == org.id }}">
+              {{ m.organization.name }} <span class="muted small">{{ roller[m.roll] }}</span></button>
+          </form>
+          {% endfor %}
+        </div>
+      </details>
+      {% elif org %}<div class="org-namn" title="{{ org.name }}">{{ org.name }}</div>{% endif %}
+      <a class="anv" href="/konto/sakerhet" title="Konto och säkerhet">{{ user.email }}</a>
+      {% if roll and roll != "agare" %}<div class="muted small">{{ roller[roll] }}</div>{% endif %}
+      <form method="post" action="/logout" hx-boost="false">
+        <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+        <button type="submit" class="btn-link">Logga ut</button>
+      </form>
+    </div>
+  </aside>
+  <div class="innehall">
+{% else %}
+<header class="publik-topp">
+  <a class="brand" href="/">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="currentColor"/><path d="M8 15.5c.9.9 2.3 1.4 4 1.4 2 0 3.3-.9 3.3-2.3 0-3.2-7-1.6-7-5 0-1.4 1.3-2.4 3.3-2.4 1.5 0 2.7.5 3.5 1.3" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+    <span>Saldoboken</span>
+  </a>
+  <nav>
+    <a href="/login">Logga in</a>
+    <a class="btn btn-primary btn-sm" href="/register">Skapa konto</a>
+  </nav>
+</header>
+{% endif %}
+    <main id="main" class="{% if not user %}publik {% endif %}{% block mainclass %}{% endblock %}">
+      {% if flash %}<div class="toast {{ flash[0] }}" role="status">{{ flash[1] }}</div>{% endif %}
+      {% if user and email_ej_verifierad %}
+      <div class="banderoll">
+        <span>Bekräfta din e-postadress ({{ user.email }}) via länken vi skickade.</span>
+        <form method="post" action="/konto/verifiera/skicka-igen">
+          <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+          <button type="submit" class="btn-link">Skicka länken igen</button>
+        </form>
+      </div>
+      {% endif %}
+      {% if user and roll == "las" %}
+      <div class="banderoll info">Du har läsbehörighet i {{ org.name if org else "företaget" }}: du ser allt men kan inte ändra något.</div>
+      {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+{% if user %}
+    <footer class="appfot">
+      Programmet hjälper dig bokföra, men du ansvarar själv för att bokföringen är korrekt och fullständig och för dina deklarationer.
+      <a href="/villkor">Villkor</a> · <a href="/integritetspolicy">Integritetspolicy</a>
+    </footer>
+  </div>
+</div>
+{% else %}
+<footer class="publik-fot">
+  Programmet hjälper dig bokföra, men du ansvarar själv för att bokföringen är korrekt och fullständig och för dina deklarationer. Tjänsten är bokföringsprogramvara, inte rådgivning eller revision.
+  <a href="/villkor">Villkor</a> · <a href="/integritetspolicy">Integritetspolicy</a>
+</footer>
+{% endif %}
+</body>
+</html>

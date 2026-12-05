@@ -1,0 +1,33 @@
+[Unit]
+Description=Saldobok nyckeltal-worker (gratisprov-kön, /nyckeltal)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=karl
+WorkingDirectory=/home/karl/saldobok
+ExecStart=/home/karl/saldobok/.venv/bin/python scripts/nyckeltal_worker.py
+UMask=0027
+# Samma härdning som saldobok.service: inga nya privilegier, skydda hemligheter.
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=read-only
+InaccessiblePaths=-/home/karl/.ssh -/home/karl/.gnupg -/home/karl/.aws -/home/karl/.config/gh
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+RestrictSUIDSGID=true
+LockPersonality=true
+CapabilityBoundingSet=
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+ReadWritePaths=/home/karl/saldobok
+Environment=PYTHONUNBUFFERED=1
+Environment=BOKFOR_ENV=prod
+Environment=BOKFOR_TRUSTED_IP_HEADER=cf-connecting-ip
+EnvironmentFile=-/home/karl/saldobok/.env

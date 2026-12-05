@@ -1,0 +1,28 @@
+{# En verifikationsrad. Används både server-side (loop), som <template> (index "__i__") och av /partials/rad. #}
+<tr class="rad" data-index="{{ index }}">
+  <td class="c-konto konto-cell">
+    <input name="rad_{{ index }}_konto" class="konto" list="kontolista" inputmode="numeric" autocomplete="off"
+           placeholder="Konto" aria-label="Konto" value="{{ rad.konto_nummer or '' }}">
+    <span class="konto-namn" aria-live="polite"></span>
+  </td>
+  <td class="c-belopp">
+    <input name="rad_{{ index }}_debet" class="belopp debet" inputmode="decimal" autocomplete="off"
+           placeholder="Debet" aria-label="Debet" value="{{ rad.debet or '' }}">
+  </td>
+  <td class="c-belopp">
+    <input name="rad_{{ index }}_kredit" class="belopp kredit" inputmode="decimal" autocomplete="off"
+           placeholder="Kredit" aria-label="Kredit" value="{{ rad.kredit or '' }}">
+    <span class="rad-hint"></span>
+  </td>
+  <td class="c-moms">
+    <select name="rad_{{ index }}_moms" class="moms" aria-label="Momssats">
+      <option value="">–</option>
+      {% for s in momssatser %}<option value="{{ s }}" {{ 'selected' if rad.moms_sats is not none and rad.moms_sats|string == s|string }}>{{ s }} %</option>{% endfor %}
+    </select>
+  </td>
+  <td class="c-inkl">
+    <input type="checkbox" name="rad_{{ index }}_brutto" class="brutto" value="1" aria-label="Beloppet är inklusive moms"
+           title="Beloppet är inkl. moms: raden delas i netto + momsrad" {{ 'checked' if rad.brutto }}>
+  </td>
+  <td class="c-x"><button type="button" class="ta-bort" title="Ta bort rad" aria-label="Ta bort rad" tabindex="-1">×</button></td>
+</tr>

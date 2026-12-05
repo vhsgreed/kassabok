@@ -1,0 +1,58 @@
+[Unit]
+Description=Saldobok (svensk bokföring, FastAPI)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=karl
+WorkingDirectory=/home/karl/saldobok
+ExecStart=/home/karl/saldobok/.venv/bin/uvicorn app.main:create_app --factory --host 127.0.0.1 --port 8801
+Restart=always
+RestartSec=5
+# stoppa omstartsloopen om tjänsten vägrar starta (t.ex. saknad hemlig nyckel)
+StartLimitIntervalSec=300
+StartLimitBurst=5
+UMask=0027
+ExecStartPre=-/usr/bin/chmod 640 /home/karl/saldobok/bokfor.db
+ExecStartPre=-/usr/bin/chmod 640 /home/karl/saldobok/bokfor.db-wal
+ExecStartPre=-/usr/bin/chmod 640 /home/karl/saldobok/bokfor.db-shm
+ExecStartPre=-/usr/bin/chmod 600 /home/karl/saldobok/.env
+# Hårdna: ingen ny privilegier, skydda hemligheter
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+# read-only ger processen läsrätt till HELA hemkatalogen. Applikationen har
+# ingen anledning att kunna läsa nycklar eller shell-historik, så de göms.
+# (tmpfs vore strängare men kolliderar med WorkingDirectory under /home.)
+ProtectHome=read-only
+InaccessiblePaths=-/home/karl/.ssh -/home/karl/.gnupg -/home/karl/.aws -/home/karl/.config/gh
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+RestrictSUIDSGID=true
+LockPersonality=true
+CapabilityBoundingSet=
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+ReadWritePaths=/home/karl/saldobok
+Environment=PYTHONUNBUFFERED=1
+# Produktionsläge sätts här, inte bara i .env: annars startar tjänsten tyst i
+# dev-läge om .env saknas, med den publika dev-nyckeln och utan Secure-kakor.
+# get_settings() vägrar då starta utan en egen BOKFOR_SECRET_KEY — vilket är
+# precis vad vi vill: hellre en tjänst som inte startar än en osäker tjänst.
+Environment=BOKFOR_ENV=prod
+# Bakom Cloudflare-tunneln ser appen 127.0.0.1 för alla besökare. Huvudet får
+# bara litas på när en proxy garanterat skriver över det.
+Environment=BOKFOR_TRUSTED_IP_HEADER=cf-connecting-ip
+# Underlagen (kvitton) ligger utanför webbroten och ska med i backupen.
+Environment=BOKFOR_UNDERLAG_DIR=/home/karl/saldobok/data/underlag
+# Miljövariabler (secrets) läses från drop-in. Utan filen startar tjänsten inte,
+# eftersom BOKFOR_ENV=prod kräver en egen nyckel.
+EnvironmentFile=-/home/karl/saldobok/.env
+
+[Install]
+WantedBy=multi-user.target

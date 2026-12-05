@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ rubrik }} · Saldoboken{% endblock %}
+{% block mainclass %}auth{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>{{ rubrik }}</h1>
+  <p class="muted" style="margin-top:.5rem">{{ text }}</p>
+  {% if lank %}<p style="margin-top:1rem"><a class="btn btn-primary" href="{{ lank }}">{{ lanktext }}</a></p>{% endif %}
+</div>
+{% endblock %}

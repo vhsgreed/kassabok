@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Faktura {{ f.fakturanummer }} · Saldoboken{% endblock %}
+{% block content %}
+<div class="sidhuvud">
+  <div>
+    <div class="brodsmula"><a href="/reskontra/{{ f.typ }}">{{ r.namn }}</a> /</div>
+    <h1>Faktura {{ f.fakturanummer }} · {{ f.motpart.namn }}</h1>
+    <div class="under">{{ f.text }}</div>
+  </div>
+</div>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<div class="kpi-grid">
+  <div class="card kpi"><span class="etikett">Totalt inkl. moms</span><span class="varde">{{ f.total_ore|se }}</span>
+    <span class="fot">netto {{ f.netto_ore|se }} + moms {{ f.moms_ore|se }} ({{ f.moms_sats }} %)</span></div>
+  <div class="card kpi"><span class="etikett">Betalt</span><span class="varde">{{ (f.total_ore - st.kvar)|se if st.status != 'annullerad' else '0,00' }}</span></div>
+  <div class="card kpi {{ 'markerad' if st.status == 'forfallen' }}"><span class="etikett">Kvar</span><span class="varde">{{ st.kvar|se }}</span>
+    <span class="fot">förfaller {{ f.forfallodatum }}{% if st.dagar_sen %}, {{ st.dagar_sen }} dagar sen{% endif %}</span></div>
+  <div class="card kpi"><span class="etikett">Fakturadatum</span><span class="varde" style="font-size:1.1rem">{{ f.fakturadatum }}</span>
+    <span class="fot"><a href="/verifikationer/{{ f.verifikation_id }}">verifikation {{ f.verifikation.nummer }}/{{ f.verifikation.year }}</a></span></div>
+</div>
+
+<section class="tabell-kort">
+  <div class="card-rubrik"><h2>Betalningar</h2></div>
+  {% if f.betalningar %}
+  <table>
+    <thead><tr><th>Datum</th><th>Verifikation</th><th class="num">Belopp</th></tr></thead>
+    <tbody>
+    {% for b in f.betalningar %}
+    <tr class="{{ 'annullerad' if b.verifikation.annulled_by_id }}"><td class="datum">{{ b.datum }}</td>
+      <td><a href="/verifikationer/{{ b.verifikation_id }}">{{ b.verifikation.nummer }}/{{ b.verifikation.year }}</a>{% if b.verifikation.annulled_by_id %} <span class="chip-status annullerad">Annullerad</span>{% endif %}</td>
+      <td class="num">{{ b.belopp_ore|se }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<div class="tom">Inga betalningar än.</div>{% endif %}
+</section>
+
+{% if st.kvar %}
+<section class="card" style="margin-top:1rem">
+  <h2>Registrera {{ "inbetalning" if f.typ == "kund" else "betalning" }}</h2>
+  <form method="post" action="/reskontra/faktura/{{ f.id }}/betalning" class="row">
+    <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+    <label>Datum<input type="date" name="datum" value="{{ idag if idag >= f.fakturadatum else f.fakturadatum }}" required></label>
+    <label>Belopp (kr)<input name="belopp" inputmode="decimal" value="{{ '%.2f'|format(st.kvar / 100) }}" required>
+      <span class="hjalp">Mindre belopp = delbetalning.</span></label>
+    <label>Konto<select name="konto"><option value="1930">1930 Bank</option><option value="1910">1910 Kassa</option></select></label>
+    <button type="submit" class="btn-primary">Bokför</button>
+  </form>
+</section>
+{% elif st.status == "annullerad" %}
+<p class="info" style="margin-top:1rem">Fakturans verifikation är annullerad, så fakturan räknas inte längre i reskontran.</p>
+{% endif %}
+{% endblock %}

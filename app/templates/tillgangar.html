@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Anläggningstillgångar · Saldoboken{% endblock %}
+{% block content %}
+<div class="sidhuvud">
+  <div>
+    <h1>Anläggningstillgångar</h1>
+    <div class="under">Inventarier, datorer, bilar och annat som används i flera år. Kostnaden fördelas med linjär avskrivning, första året från inköpsmånaden.</div>
+  </div>
+</div>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+<section class="card">
+  <div class="card-rubrik">
+    <h2>Avskrivningar {{ ar }}</h2>
+    <form class="filter" method="get" action="/tillgangar">
+      <select name="ar" aria-label="År" data-autosubmit>
+        {% for y in alla_ar %}<option value="{{ y }}" {{ 'selected' if y == ar }}>{{ y }}{{ ' (låst)' if y in sparrade }}</option>{% endfor %}
+      </select>
+    </form>
+  </div>
+  {% if forslag.saknas %}
+  <p class="error">Tidigare år saknar avskrivning för: {% for t in forslag.saknas %}<a href="/tillgangar/{{ t.id }}">{{ t.namn }}</a>{{ ", " if not loop.last }}{% endfor %}. Bokför dem först (välj året ovan).</p>
+  {% endif %}
+  {% if forslag.rader %}
+  <table class="kompakt" style="margin-bottom:.9rem">
+    {% for tg, belopp in forslag.rader %}
+    <tr><td>{{ tg.namn }}</td><td class="muted">{{ tg.avskrivningskonto_nummer }} / {{ tg.ack_konto_nummer }}</td><td class="num">{{ belopp|se }} kr</td></tr>
+    {% endfor %}
+    <tr><td><b>Summa</b></td><td></td><td class="num"><b>{{ forslag.summa|se }} kr</b></td></tr>
+  </table>
+  <form method="post" action="/tillgangar/avskrivningar/{{ ar }}" hx-confirm="Bokför avskrivningar {{ forslag.summa|se }} kr per {{ ar }}-12-31?">
+    <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+    <button type="submit" class="btn-primary" {{ 'disabled' if ar in sparrade or forslag.saknas }}>Bokför avskrivningar {{ ar }}</button>
+    <span class="hjalp">En verifikation per {{ ar }}-12-31: debet avskrivningskonto, kredit ackumulerade avskrivningar.</span>
+  </form>
+  {% elif not forslag.saknas %}
+  <p class="muted" style="margin:0">{% if lista %}Inget att skriva av {{ ar }}: avskrivningarna är bokförda eller tillgångarna är fullt avskrivna.{% else %}Registrera en tillgång nedan så räknas avskrivningarna fram här.{% endif %}</p>
+  {% endif %}
+</section>
+
+<section class="tabell-kort">
+  <div class="card-rubrik"><h2>Register</h2></div>
+  {% if lista %}
+  <div class="tabell-scroll">
+  <table class="hover">
+    <thead><tr><th>Tillgång</th><th>Anskaffad</th><th class="num">Anskaffningsvärde</th><th class="num">Ack. avskrivet</th><th class="num">Bokfört värde</th><th>Avskrivet t.o.m.</th></tr></thead>
+    <tbody>
+    {% for t in lista %}
+    <tr class="klickbar" data-href="/tillgangar/{{ t.id }}">
+      <td><a href="/tillgangar/{{ t.id }}">{{ t.namn }}</a><div class="small muted">{{ t.konto_nummer }} · {{ t.livstid_manader // 12 }} år</div></td>
+      <td class="datum">{{ t.anskaffad }}</td>
+      <td class="num">{{ t.anskaffningsvarde_ore|se }}</td>
+      <td class="num">{{ t.avskrivet_ore|se }}</td>
+      <td class="num"><b>{{ (t.anskaffningsvarde_ore - t.avskrivet_ore)|se }}</b></td>
+      <td>{% if t.avskrivet_ore >= t.anskaffningsvarde_ore %}<span class="chip-status annullerad">Fullt avskriven</span>{% else %}{{ t.avskrivet_tom_ar or "–" }}{% endif %}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}<div class="tom">Inga anläggningstillgångar registrerade.</div>{% endif %}
+</section>
+
+<section class="card" id="ny-tillgang">
+  <h2>Registrera tillgång</h2>
+  <form method="post" action="/tillgangar" class="stack" autocomplete="off">
+    <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+    <div class="per-falt tg-falt">
+      <label>Kategori
+        <select name="kategori" id="t_kategori">
+          {% for key, k in kategorier.items() %}<option value="{{ key }}" data-ar="{{ k.ar }}" {{ 'selected' if form.kategori == key }}>{{ k.namn }} ({{ k.konton[0] }})</option>{% endfor %}
+        </select></label>
+      <label>Anskaffad<input type="date" name="anskaffad" value="{{ form.anskaffad or idag }}" required></label>
+      <label>Namn<input name="namn" value="{{ form.namn or '' }}" required maxlength="200" placeholder="T.ex. MacBook Pro 14"></label>
+    </div>
+    <div class="per-falt tg-falt">
+      <label>Anskaffningsvärde (kr, exkl. moms)<input name="varde" inputmode="decimal" value="{{ form.varde or '' }}" required placeholder="24 000"></label>
+      <label>Livslängd (år)<input name="livslangd" id="t_livslangd" inputmode="numeric" value="{{ form.livslangd or 5 }}" required></label>
+      <p class="hjalp" style="margin:1.6rem 0 0">Inköp under ett halvt prisbasbelopp (förbrukningsinventarier) kan normalt kostnadsföras direkt i stället.</p>
+    </div>
+    <label class="check"><input type="checkbox" name="bokfor_inkop" value="1" id="t_inkop" {{ 'checked' if form.bokfor_inkop }}>
+      <span>Bokför även inköpet (lämna tomt om inköpet redan är bokfört på tillgångskontot)</span></label>
+    <div class="row" id="t_inkop_falt">
+      <label>Betalt från
+        <select name="betalkonto">
+          <option value="1930">1930 Bank</option><option value="2440">2440 Leverantörsskuld</option><option value="2018">2018 Egen insättning</option>
+        </select></label>
+      <label>Moms
+        <select name="moms"><option value="25">25 % (2641)</option><option value="0">Ingen moms</option></select></label>
+    </div>
+    <div><button type="submit" class="btn-primary">Registrera</button></div>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Inställningar · Saldoboken{% endblock %}
+{% block mainclass %}smal{% endblock %}
+{% block content %}
+<div class="sidhuvud"><div><h1>Inställningar</h1><div class="under">Företagsuppgifter och momsredovisning</div></div></div>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<section class="card">
+  <form method="post" action="/organisations" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+    <label>Företagsnamn<input name="name" value="{{ org.name }}" maxlength="200" required></label>
+    <label>Organisationsnummer<input name="orgnr" value="{{ org.orgnr or '' }}" maxlength="20" placeholder="XXXXXX-XXXX"></label>
+    <label>Företagsform
+      <select name="foretagsform">
+        <option value="" {{ 'selected' if not org.foretagsform }}>Välj…</option>
+        <option value="ab" {{ 'selected' if org.foretagsform == 'ab' }}>Aktiebolag</option>
+        <option value="ef" {{ 'selected' if org.foretagsform == 'ef' }}>Enskild firma</option>
+        <option value="hb" {{ 'selected' if org.foretagsform == 'hb' }}>Handelsbolag / kommanditbolag</option>
+      </select>
+      <span class="hjalp">Styr vilket eget kapital-konto årets resultat föreslås bokas mot i bokslutet.</span>
+    </label>
+    <label>Momsperiod
+      <select name="moms_period">
+        <option value="kvartal" {{ 'selected' if org.moms_period == 'kvartal' }}>Kvartal</option>
+        <option value="manads" {{ 'selected' if org.moms_period == 'manads' }}>Månad</option>
+      </select>
+      <span class="hjalp">Styr perioderna i momsrapporten och på översikten.</span>
+    </label>
+    <div class="form-fot"><button type="submit" class="btn-primary">Spara</button></div>
+  </form>
+</section>
+<section class="card">
+  <h2>Låsta räkenskapsår</h2>
+  {% if sparrade %}<p>Låsta år (inga nya verifikationer kan bokföras): <b>{{ sparrade|join(", ") }}</b></p>
+  {% else %}<p class="muted">Inga år är låsta.</p>{% endif %}
+  <a class="btn" href="/bokslut">Gå till bokslut</a>
+</section>
+{% endblock %}

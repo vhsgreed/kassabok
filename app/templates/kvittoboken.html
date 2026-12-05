@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Kvittoboken: från kvitto till bokförd verifikation{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Kvittoboken</h1>
+  <p class="lead">Fota kvittot, låt Kvittoboken läsa av belopp, moms och datum, och bokför på halva tiden. Under utveckling: registrera dig nu så får du det först.</p>
+  <p><a class="btn btn-primary" href="/register">Skapa gratis konto</a></p>
+  <p><a href="/login">Redan användare? Logga in</a></p>
+</section>
+<section class="prosa">
+  <h2>Vad det blir</h2>
+  <ul>
+    <li>Läs av kvitto med kameran: belopp, datum, moms och säljare känns igen automatiskt.</li>
+    <li>Du kontrollerar, trycker bokför, och verifikationen hamnar rätt i registret med full spårbarhet.</li>
+    <li>Originalbilden arkiveras kopplad till verifikationen, så att underlaget finns kvar vid granskning.</li>
+  </ul>
+  <h2>Tillgänglighet</h2>
+  <p>Kvittoboken byggs just nu. Kvittoinläsning tillhör en betalnivå när den släpps, men grundbokföringen i Saldoboken förblir gratis att komma igång med.</p>
+</section>
+{% endblock %}

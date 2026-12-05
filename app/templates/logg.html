@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Ändringslogg · Saldoboken{% endblock %}
+{% block content %}
+<div class="sidhuvud">
+  <div><h1>Ändringslogg</h1><div class="under">Vem som gjorde vad, och när. Loggen kan inte ändras i efterhand.</div></div>
+  <div class="atgarder">
+    <a class="btn" href="/org/logg?{{ filterparam }}{{ '&' if filterparam }}kontrollera=1">Kontrollera loggen</a>
+    <a class="btn" href="/org/logg.csv?{{ filterparam }}" hx-boost="false">Exportera CSV</a>
+  </div>
+</div>
+
+{% if kedja %}
+  {% if kedja.ok %}
+  <p class="toast ok" role="status">Loggen är obruten: alla {{ kedja.antal }} händelser stämmer mot sina kontrollsummor.</p>
+  {% else %}
+  <p class="error" role="alert">Loggen är bruten vid händelse {{ kedja.fel_vid }}: {{ kedja.orsak }}. Kontakta oss.</p>
+  {% endif %}
+{% endif %}
+
+<form method="get" action="/org/logg" class="filterrad">
+  <label>Kategori
+    <select name="kategori">
+      <option value="">Alla</option>
+      <option value="bokforing" {{ 'selected' if filter.get('kategori') == 'bokforing' }}>Bokföring</option>
+      <option value="sakerhet" {{ 'selected' if filter.get('kategori') == 'sakerhet' }}>Säkerhet</option>
+    </select></label>
+  <label>Händelse
+    <select name="typ">
+      <option value="">Alla</option>
+      {% for k, namn in typer.items() %}<option value="{{ k }}" {{ 'selected' if filter.get('typ') == k }}>{{ namn }}</option>{% endfor %}
+    </select></label>
+  <label>Person
+    <select name="anvandare">
+      <option value="">Alla</option>
+      {% for m in medlemmar %}<option value="{{ m.user_id }}" {{ 'selected' if filter.get('anvandare') == m.user_id|string }}>{{ m.user.email }}</option>{% endfor %}
+    </select></label>
+  <label>Från<input type="date" name="fran" value="{{ filter.get('fran', '') }}"></label>
+  <label>Till<input type="date" name="till" value="{{ filter.get('till', '') }}"></label>
+  <button type="submit" class="btn">Filtrera</button>
+</form>
+
+<div class="tabell-kort">
+  <div class="tabell-scroll">
+  <table>
+    <thead><tr><th>Tid (UTC)</th><th>Händelse</th><th>Person</th><th>Detaljer</th></tr></thead>
+    <tbody>
+    {% for r in rader %}
+    <tr>
+      <td class="nr">{{ r.tid.strftime("%Y-%m-%d %H:%M:%S") }}</td>
+      <td>{{ typer.get(r.typ, r.typ) }}</td>
+      <td>{{ r.user.email if r.user else "" }}{% if r.ip %}<div class="muted small">{{ r.ip }}</div>{% endif %}</td>
+      <td>{% if r.objekt_typ == "verifikation" %}<a href="/verifikationer/{{ r.objekt_id }}">{{ r.text }}</a>{% else %}{{ r.text }}{% endif %}
+        <div class="logg-hash" title="Kontrollsumma">{{ r.hash[:16] }}</div></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4" class="muted">Inga händelser {{ "med de här filtren" if filterparam else "än" }}.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+{% set sidor = ((totalt + per_sida - 1) // per_sida) %}
+{% if sidor > 1 %}
+<div class="sidnav">
+  {% if sida > 1 %}<a class="btn btn-sm" href="/org/logg?{{ filterparam }}{{ '&' if filterparam }}sida={{ sida - 1 }}">Nyare</a>{% endif %}
+  <span class="muted small">Sida {{ sida }} av {{ sidor }} ({{ totalt }} händelser)</span>
+  {% if sida < sidor %}<a class="btn btn-sm" href="/org/logg?{{ filterparam }}{{ '&' if filterparam }}sida={{ sida + 1 }}">Äldre</a>{% endif %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}{{ r.namn }} · Saldoboken{% endblock %}
+{% block content %}
+<div class="sidhuvud">
+  <div>
+    <h1>{{ r.namn }}</h1>
+    <div class="under">{% if typ == "kund" %}Kundreskontra: fakturor du har skickat och vad som är obetalt.{% else %}Leverantörsreskontra: fakturor du har fått och vad du ska betala.{% endif %}</div>
+  </div>
+  <div class="atgarder"><a class="btn btn-primary" href="#ny-faktura">Ny {{ "kundfaktura" if typ == "kund" else "leverantörsfaktura" }}</a></div>
+</div>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+<div class="kpi-grid">
+  <div class="card kpi"><span class="etikett">Obetalt totalt</span><span class="varde">{{ summ.oppet|se }}<small>kr</small></span>
+    <span class="fot">{{ summ.antal_oppna }} öppna fakturor</span></div>
+  <div class="card kpi"><span class="etikett">Ej förfallet</span><span class="varde">{{ summ.hinkar.ej_forfallet|se }}<small>kr</small></span></div>
+  <div class="card kpi {{ 'markerad' if summ.hinkar['1_30'] }}"><span class="etikett">Förfallet 1–30 dagar</span><span class="varde">{{ summ.hinkar['1_30']|se }}<small>kr</small></span></div>
+  <div class="card kpi {{ 'markerad' if summ.hinkar['31_60'] + summ.hinkar.over_60 }}"><span class="etikett">Förfallet över 30 dagar</span>
+    <span class="varde">{{ (summ.hinkar['31_60'] + summ.hinkar.over_60)|se }}<small>kr</small></span>
+    <span class="fot">varav över 60 dagar {{ summ.hinkar.over_60|se }}</span></div>
+</div>
+
+<nav class="flikar">
+  {% for key, namn in vyer.items() %}
+  <a href="/reskontra/{{ typ }}?visa={{ key }}" class="{{ 'active' if visa == key }}">{{ namn }}{% if key in antal and antal[key] %} <span class="muted small">({{ antal[key] }})</span>{% endif %}</a>
+  {% endfor %}
+</nav>
+
+<section class="tabell-kort">
+  {% if lista %}
+  <div class="tabell-scroll">
+  <table class="hover">
+    <thead><tr><th>Nr</th><th>{{ r.motpart }}</th><th>Fakturadatum</th><th>Förfaller</th><th class="num">Belopp</th><th class="num">Kvar</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    {% for f, st in lista %}
+    <tr class="{{ 'annullerad' if st.status == 'annullerad' }}">
+      <td class="nr"><a href="/reskontra/faktura/{{ f.id }}">{{ f.fakturanummer }}</a></td>
+      <td>{{ f.motpart.namn }}{% if f.text %}<div class="small muted">{{ f.text }}</div>{% endif %}</td>
+      <td class="datum">{{ f.fakturadatum }}</td>
+      <td class="datum {{ 'neg' if st.status == 'forfallen' }}">{{ f.forfallodatum }}</td>
+      <td class="num">{{ f.total_ore|se }}</td>
+      <td class="num"><b>{% if st.kvar %}{{ st.kvar|se }}{% endif %}</b></td>
+      <td>
+        {% if st.status == "betald" %}<span class="chip-status">Betald</span>
+        {% elif st.status == "forfallen" %}<span class="chip-status" style="background:var(--danger-bg);color:var(--danger)">Förfallen {{ st.dagar_sen }} d</span>
+        {% elif st.status == "delbetald" %}<span class="chip-status mot">Delbetald</span>
+        {% elif st.status == "annullerad" %}<span class="chip-status annullerad">Annullerad</span>
+        {% else %}<span class="chip-status mot">Obetald</span>{% endif %}
+      </td>
+      <td class="num">
+        {% if st.kvar %}
+        <form method="post" action="/reskontra/faktura/{{ f.id }}/betalning" class="aterfor-form"
+              hx-confirm="Bokför {{ 'inbetalning' if typ == 'kund' else 'betalning' }} av {{ st.kvar|se }} kr för faktura {{ f.fakturanummer }}?">
+          <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+          <input type="hidden" name="belopp" value="{{ '%.2f'|format(st.kvar / 100) }}">
+          <input type="hidden" name="konto" value="1930">
+          <input type="hidden" name="tillbaka" value="lista">
+          <input type="date" name="datum" value="{{ idag if idag >= f.fakturadatum else f.fakturadatum }}" class="kort-datum" aria-label="Betaldatum">
+          <button type="submit" class="btn btn-sm">{{ "Betald" if typ == "kund" else "Betala" }}</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <div class="tom">Inga fakturor här.</div>
+  {% endif %}
+</section>
+<div class="kontroll">
+  {% if summ.differens == 0 %}<span class="chip-status">Stämmer</span>
+  {% else %}<span class="chip-status mot">Differens {{ summ.differens|se }}</span>{% endif %}
+  Avstämning: obetalt i reskontran {{ summ.oppet|se }} kr, saldo konto {{ summ.konto }} {{ summ.kontosaldo|se }} kr.
+  {% if summ.differens %}<span class="muted">Differensen är poster bokförda direkt på {{ summ.konto }} utan att gå via reskontran.</span>{% endif %}
+</div>
+
+<section class="card" id="ny-faktura" style="margin-top:1rem">
+  <h2>Ny {{ "kundfaktura" if typ == "kund" else "leverantörsfaktura" }}</h2>
+  <form method="post" action="/reskontra/{{ typ }}" class="stack" autocomplete="off">
+    <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+    <div class="per-falt tg-falt">
+      <label>{{ r.motpart }}<input name="motpart" list="motparter" value="{{ form.motpart or '' }}" required maxlength="200"></label>
+      <label>Fakturanummer<input name="fakturanummer" value="{{ form.fakturanummer or '' }}" {{ 'required' if typ == 'leverantor' }}
+             placeholder="{{ nasta_nr if typ == 'kund' else 'Leverantörens nummer' }}">
+        {% if typ == "kund" %}<span class="hjalp">Tomt = nästa lediga ({{ nasta_nr }}).</span>{% endif %}</label>
+      <label>Beskrivning<input name="text" value="{{ form.text or '' }}" maxlength="200" placeholder="{{ 'T.ex. Konsulttimmar september' if typ == 'kund' else 'T.ex. Telia september' }}"></label>
+    </div>
+    <div class="per-falt">
+      <label>Fakturadatum<input type="date" name="fakturadatum" id="r_fakturadatum" value="{{ form.fakturadatum or idag }}" required></label>
+      <label>Förfallodatum<input type="date" name="forfallodatum" value="{{ form.forfallodatum or '' }}" required id="r_forfallo"></label>
+      <label>{{ r.resultat_namn }}<input name="konto" list="resultatkonton" inputmode="numeric" value="{{ form.konto or r.standard }}" required></label>
+    </div>
+    <div class="per-falt">
+      <label>Belopp exkl. moms (kr)<input name="netto" inputmode="decimal" value="{{ form.netto or '' }}" required placeholder="10 000"></label>
+      <label>Moms
+        <select name="moms">{% for m in (25, 12, 6, 0) %}<option value="{{ m }}" {{ 'selected' if (form.moms or '25') == m|string }}>{{ m }} %</option>{% endfor %}</select></label>
+      <p class="hjalp" style="margin:1.6rem 0 0">
+        {% if typ == "kund" %}Bokförs som debet 1510 / kredit intäktskonto + utgående moms.{% else %}Bokförs som debet kostnadskonto + 2641 / kredit 2440.{% endif %}
+        Betalningen bokförs när den kommer, direkt här eller via Bankrader.</p>
+    </div>
+    <div><button type="submit" class="btn-primary">Bokför faktura</button></div>
+  </form>
+</section>
+<datalist id="motparter">{% for m in motparter %}<option value="{{ m }}">{% endfor %}</datalist>
+<datalist id="resultatkonton">{% for k in konton %}<option value="{{ k.nummer }}">{{ k.namn }}</option>{% endfor %}</datalist>
+{% endblock %}

@@ -1,0 +1,11 @@
+[Unit]
+Description=Kör nyckeltal-worker var 10:e minut (SLA: prov inom ett dygn)
+
+[Timer]
+# Var 10:e minut hela dygnet. Utdraget körs bara när kön har beställningar.
+OnCalendar=*-*-* *:0/10:00
+Persistent=true
+RandomizedDelaySec=30
+
+[Install]
+WantedBy=timers.target

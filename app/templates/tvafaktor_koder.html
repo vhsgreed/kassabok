@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Återställningskoder · Saldoboken{% endblock %}
+{% block mainclass %}smal{% endblock %}
+{% block content %}
+<div class="sidhuvud"><div>
+  <div class="brodsmula"><a href="/konto/sakerhet">Konto och säkerhet</a> /</div>
+  <h1>{{ "Tvåfaktor är aktiverad" if ny else "Nya återställningskoder" }}</h1></div></div>
+<section class="card">
+  <h2>Spara dina återställningskoder</h2>
+  <p>Om du tappar telefonen loggar du in med en av koderna i stället. Varje kod fungerar <b>en gång</b>.
+    Koderna visas bara nu — skriv ut dem eller spara dem i din lösenordshanterare.</p>
+  <ul class="kodlista" style="margin:1rem 0">
+    {% for k in koder %}<li>{{ k }}</li>{% endfor %}
+  </ul>
+  {% if ny %}<p class="muted small">Andra inloggningar på dina enheter har loggats ut, eftersom de skapades utan tvåfaktor.</p>{% endif %}
+  <a class="btn btn-primary" href="/konto/sakerhet">Jag har sparat koderna</a>
+</section>
+{% endblock %}

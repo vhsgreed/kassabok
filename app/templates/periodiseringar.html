@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}Periodiseringar · Saldoboken{% endblock %}
+{% block content %}
+<div class="sidhuvud">
+  <div>
+    <h1>Periodiseringar</h1>
+    <div class="under">Flytta kostnader och intäkter till rätt period. Återför dem i nästa period så att fakturan eller betalningen bokförs som vanligt.</div>
+  </div>
+  <div class="atgarder">
+    <form class="filter" method="get" action="/periodiseringar">
+      <select name="ar" aria-label="År" data-autosubmit>
+        <option value="">Alla år</option>
+        {% for y in ar_med_data %}<option value="{{ y }}" {{ 'selected' if ar == y }}>{{ y }}</option>{% endfor %}
+      </select>
+    </form>
+  </div>
+</div>
+
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+{% if forfallna %}
+<div class="card varningskort">
+  <form method="post" action="/periodiseringar/aterfor-forfallna" class="row"
+        hx-confirm="Återför {{ forfallna|length }} periodiseringar?">
+    <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+    <div class="grow">
+      <b>{{ forfallna|length }} {{ "periodisering" if forfallna|length == 1 else "periodiseringar" }} från tidigare perioder är inte återförda.</b>
+      <div class="hjalp">Återför dem när fakturan eller betalningen kommer, normalt första dagen i nästa period.</div>
+    </div>
+    <label>Återför per<input type="date" name="datum" value="{{ forsta_i_manaden }}" required></label>
+    <button type="submit" class="btn-primary">Återför alla</button>
+  </form>
+</div>
+{% endif %}
+
+<div class="per-layout">
+  <section class="card" id="ny-periodisering">
+    <h2>Ny periodisering</h2>
+    <form method="post" action="/periodiseringar" id="perform" class="stack" autocomplete="off">
+      <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+      <fieldset class="typval">
+        <legend>Vad gäller det?</legend>
+        {% for key, t in typer.items() %}
+        <label class="typ-kort">
+          <input type="radio" name="typ" value="{{ key }}" required {{ 'checked' if (form.typ or 'forutbetald_kostnad') == key }}
+                 data-resultat="{{ t.resultat }}" data-balans-debet="{{ '1' if t.balans_debet else '' }}" data-standard="{{ t.standard }}">
+          <span><b>{{ t.namn }}</b><span class="hjalp">{{ t.forklaring }}</span></span>
+        </label>
+        {% endfor %}
+      </fieldset>
+      <div class="per-falt">
+        <label>Datum<input type="date" name="datum" id="p_datum" value="{{ form.datum or standard_datum }}" required>
+          <span class="hjalp">Sista dagen i perioden, t.ex. {{ standard_datum }}.</span></label>
+        <label>Belopp (kr, exkl. moms)<input name="belopp" id="p_belopp" inputmode="decimal" value="{{ form.belopp or '' }}" required placeholder="12 000"></label>
+        <label>Beskrivning<input name="text" value="{{ form.text or '' }}" required maxlength="200" placeholder="T.ex. Försäkring jan–jun nästa år"></label>
+      </div>
+      <div class="row" style="align-items:flex-start">
+        <label class="grow"><span id="p_resultat_etikett">Kostnadskonto</span>
+          <input name="resultat_konto" id="p_resultat" list="resultatkonton" inputmode="numeric" value="{{ form.resultat_konto or '' }}" required placeholder="t.ex. 5010">
+          <span class="konto-namn" id="p_resultat_namn"></span></label>
+        <label class="grow">Balanskonto
+          <select name="balans_konto" id="p_balans">
+            {% for key, t in typer.items() %}{% for k in t.alternativ %}
+            <option value="{{ k }}" data-typ="{{ key }}" {{ 'selected' if form.balans_konto == k|string }}>{{ k }} {{ kontonamn.get(k, "") }}</option>
+            {% endfor %}{% endfor %}
+          </select></label>
+      </div>
+      <div class="info kontering" id="p_forhands">Fyll i belopp och konto så visas konteringen.</div>
+      <label class="check"><input type="checkbox" name="aterfor" id="p_aterfor" value="1" {{ 'checked' if form.aterfor or not form }}>
+        <span>Bokför återföringen direkt, daterad
+          <input type="date" name="aterfor_datum" id="p_aterfor_datum" value="{{ form.aterfor_datum or '' }}" class="kort-datum"></span></label>
+      <div><button type="submit" class="btn-primary">Bokför periodisering</button></div>
+    </form>
+  </section>
+  <section class="tabell-kort">
+    <div class="card-rubrik"><h2>Bokförda periodiseringar</h2></div>
+    {% if lista %}
+    <div class="tabell-scroll">
+    <table class="hover">
+      <thead><tr><th>Datum</th><th>Beskrivning</th><th class="num">Belopp</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+      {% for p, status in lista %}
+      <tr class="{{ 'annullerad' if status == 'annullerad' }}">
+        <td class="datum"><a href="/verifikationer/{{ p.verifikation_id }}">{{ p.datum }}</a></td>
+        <td class="text" title="{{ p.text }}">{{ p.text }}
+          <div class="small muted">{{ typer[p.typ].namn }} · {{ p.resultat_konto }} ↔ {{ p.balans_konto }}</div></td>
+        <td class="num">{{ p.belopp_ore|se }}</td>
+        <td>
+          {% if status == "aterford" %}<span class="chip-status">Återförd</span>
+            <div class="small muted"><a href="/verifikationer/{{ p.aterforing_id }}">{{ p.aterforing.datum }}</a></div>
+          {% elif status == "annullerad" %}<span class="chip-status annullerad">Annullerad</span>
+          {% else %}<span class="chip-status mot">Ej återförd</span>{% endif %}
+        </td>
+        <td class="num">
+          {% if status == "aktiv" %}
+          <form method="post" action="/periodiseringar/{{ p.id }}/aterfor" class="aterfor-form"
+                hx-confirm="Återför periodiseringen {{ p.text }}?">
+            <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+            <input type="date" name="datum" value="{{ p.datum + en_dag }}" aria-label="Återföringsdatum" class="kort-datum">
+            <button type="submit" class="btn btn-sm">Återför</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    {% else %}
+    <div class="tom">Inga periodiseringar{% if ar %} {{ ar }}{% endif %} ännu.</div>
+    {% endif %}
+  </section>
+
+</div>
+
+<datalist id="resultatkonton">
+  {% for k in konton if 3000 <= k.nummer <= 7999 %}<option value="{{ k.nummer }}">{{ k.namn }}</option>{% endfor %}
+</datalist>
+{% endblock %}

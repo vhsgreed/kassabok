@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Moms {{ ar }} · Saldoboken{% endblock %}
+{% block content %}
+<div class="sidhuvud">
+  <div>
+    <h1>Momsdeklaration</h1>
+    <div class="under">Underlag per {{ "månad" if org.moms_period == "manads" else "kvartal" }} för Skatteverkets momsdeklaration. Redovisa perioden så förs momsen till 2650, och bokför sedan betalningen.</div>
+  </div>
+  <div class="atgarder"><a class="btn" href="/organisations">Ändra momsperiod</a></div>
+</div>
+
+<nav class="flikar" aria-label="År">
+  {% for y in alla_ar %}<a href="/moms?ar={{ y }}" class="{{ 'active' if y == ar }}">{{ y }}{% if y in sparrade %} <span class="muted small">(låst)</span>{% endif %}</a>{% endfor %}
+</nav>
+
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+<section class="tabell-kort">
+  <div class="tabell-scroll">
+  <table class="momstabell">
+    <thead><tr>
+      <th>Period</th><th class="num">Försäljning<br><span class="ruta">ruta 05</span></th>
+      <th class="num">Utgående moms<br><span class="ruta">ruta 10–12</span></th>
+      <th class="num">Ingående moms<br><span class="ruta">ruta 48</span></th>
+      <th class="num">Att betala / få<br><span class="ruta">ruta 49</span></th>
+      <th>Status</th><th></th>
+    </tr></thead>
+    {% for p in perioder %}
+    {% set u = p.underlag %}
+    <tbody id="{{ p.key }}" class="period-grupp">
+      <tr class="{{ 'muted' if p.status == 'tom' }}">
+        <td><b>{{ p.namn }}</b><div class="small muted">{{ p.fran }} – {{ p.till }}</div></td>
+        <td class="num">{{ u["05"]|se }}</td>
+        <td class="num">{{ (u["10"] + u["11"] + u["12"] + u.ovrig_utgaende)|se }}</td>
+        <td class="num">{{ u["48"]|se }}</td>
+        <td class="num"><b class="{{ 'neg' if u['49'] < 0 }}">{{ u["49"]|se }}</b></td>
+        <td>
+          {% if p.status == "redovisad" %}<span class="chip-status">Redovisad</span>
+          {% elif p.status == "andrad" %}<span class="chip-status" style="background:var(--danger-bg);color:var(--danger)">Ändrad efter redovisning</span>
+          {% elif p.status == "ej" %}<span class="chip-status mot">Ej redovisad</span>
+          {% else %}<span class="muted small">Ingen moms</span>{% endif %}
+        </td>
+        <td class="num">
+          {% if p.status in ("ej", "andrad") and ar not in sparrade %}
+          <form method="post" action="/moms/{{ ar }}/{{ p.key }}/redovisa"
+                hx-confirm="{% if p.till >= idag %}Perioden är inte slut än. {% endif %}Bokför momsredovisning för {{ p.namn }} per {{ p.till }}?">
+            <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+            <button type="submit" class="btn btn-sm {{ 'btn-primary' if p.till < idag }}">{{ "Redovisa skillnaden" if p.status == "andrad" else "Redovisa" }}</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% if p.status != "tom" %}
+      <tr class="period-detalj"><td colspan="7">
+        <details>
+          <summary>Rutor och konton</summary>
+          <div class="rutor">
+            <div><span>05 Momspliktig försäljning</span><b>{{ u["05"]|se }}</b></div>
+            <div><span>10 Utgående moms 25 %</span><b>{{ u["10"]|se }}</b></div>
+            <div><span>11 Utgående moms 12 %</span><b>{{ u["11"]|se }}</b></div>
+            <div><span>12 Utgående moms 6 %</span><b>{{ u["12"]|se }}</b></div>
+            {% if u.ovrig_utgaende %}<div><span>30–32 Utgående moms, omvänd skattskyldighet m.m.</span><b>{{ u.ovrig_utgaende|se }}</b></div>{% endif %}
+            <div><span>48 Ingående moms att dra av</span><b>{{ u["48"]|se }}</b></div>
+            <div><span>49 Moms att {{ "betala" if u["49"] >= 0 else "få tillbaka" }}</span><b>{{ u["49"]|abs|se }}</b></div>
+          </div>
+          {% if p.kvar %}<p class="small muted" style="margin:.5rem 0 0">Kvar att redovisa: {% for k, s in p.kvar.items() %}{{ k }} {{ s|dk }}{{ ", " if not loop.last }}{% endfor %}</p>{% endif %}
+          {% for r in p.redovisningar %}<p class="small muted" style="margin:.25rem 0 0">Redovisad i <a href="/verifikationer/{{ r.verifikation_id }}">verifikation {{ r.verifikation.nummer }}/{{ r.verifikation.year }}</a>.</p>{% endfor %}
+          <p class="hjalp" style="margin:.5rem 0 0">Ruta 05 räknas från intäktsraderna i verifikationer med utgående moms. Stäm av mot dina fakturor innan du lämnar deklarationen.</p>
+        </details>
+      </td></tr>
+      {% endif %}
+    </tbody>
+    {% endfor %}
+  </table>
+  </div>
+</section>
+
+<section class="card" style="margin-top:1rem">
+  <h2>Redovisningskonto för moms (2650)</h2>
+  {% if saldo_2650 %}
+  <p>{% if saldo_2650 > 0 %}Moms att betala: <b>{{ saldo_2650|se }} kr</b>{% else %}Moms att få tillbaka: <b>{{ (-saldo_2650)|se }} kr</b>{% endif %}</p>
+  <form method="post" action="/moms/betalning" class="row"
+        hx-confirm="Bokför {{ 'betalning' if saldo_2650 > 0 else 'återbetalning' }} av {{ saldo_2650|abs|se }} kr?">
+    <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+    <input type="hidden" name="ar" value="{{ ar }}">
+    <label>Datum<input type="date" name="datum" value="{{ idag }}" required></label>
+    <label class="grow">{{ "Betalt från" if saldo_2650 > 0 else "Insatt på" }}
+      <select name="konto">
+        <option value="1630">1630 Skattekontot</option>
+        <option value="1930">1930 Bank</option>
+      </select>
+      <span class="hjalp">Välj 1630 om momsen dras från skattekontot; betalningen till skattekontot bokförs då separat.</span></label>
+    <button type="submit" class="btn-primary">Bokför {{ "betalning" if saldo_2650 > 0 else "återbetalning" }}</button>
+  </form>
+  {% else %}
+  <p class="muted" style="margin:0">Inget saldo. När en period redovisas hamnar nettot här tills det betalas eller betalas tillbaka.</p>
+  {% endif %}
+</section>
+{% endblock %}

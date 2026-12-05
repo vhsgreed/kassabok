@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bokfor"
+version = "0.1.0"
+description = "Bokför SaaS MVP1 (codename bokfor) — enkel bokföring för svenska mikroföretag"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "jinja2>=3.1",
+    "sqlalchemy>=2.0",
+    "itsdangerous>=2.1",
+    "bcrypt>=5.0",
+    "cryptography>=50.0",
+    "segno>=1.6.6",
+    "python-multipart>=0.0.9",
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27"]
+e2e = ["playwright>=1.45"]  # tests/test_browser_e2e.py (+ `playwright install chromium`)
+
+[dependency-groups]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[tool.uv]
+package = true
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+exclude = [".venv", "docs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "RUF"]
+ignore = [
+    "E501",   # långa rader i lagtext-citat etc.
+    "RUF002", # svensk text i docstrings — falska "ambiguous unicode"
+    "RUF003",
+]
+[tool.ruff.lint.per-file-ignores]
+"app/main.py" = ["B008"]     # FastAPI-mönster: Depends i default-argument
+"tests/*" = ["E741", "B017", "B011", "E701", "E702", "F841", "RUF005", "B007", "E402", "E731", "RUF046"]
+
+[tool.ty.environment]
+python-version = "3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools]
+packages = ["app"]

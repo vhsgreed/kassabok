@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Skapa konto · Saldoboken{% endblock %}
+{% block mainclass %}auth{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Skapa konto</h1>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" action="/register" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    {% if invite_required %}
+    <label>Inbjudningskod<input name="invite_code" value="{{ form.invite_code or '' }}" required></label>
+    {% endif %}
+    <label>Företagets namn<input name="org_name" value="{{ form.org_name or '' }}" required autocomplete="organization"></label>
+    <label>Organisationsnummer<input name="orgnr" value="{{ form.orgnr or '' }}" placeholder="XXXXXX-XXXX">
+      <span class="hjalp">Kan fyllas i senare.</span></label>
+    <label>E-post<input type="email" name="email" value="{{ form.email or '' }}" required autocomplete="username"></label>
+    <label>Lösenord<input type="password" name="password" minlength="8" required autocomplete="new-password">
+      <span class="hjalp">Minst 8 tecken.</span></label>
+    <label class="check"><input type="checkbox" name="accept_terms" value="1" required>
+      <span>Jag godkänner <a href="/villkor" target="_blank" rel="noopener">användarvillkoren</a> och
+      <a href="/integritetspolicy" target="_blank" rel="noopener">integritetspolicyn</a>.</span></label>
+    <button type="submit" class="btn-primary">Skapa konto</button>
+  </form>
+</div>
+<p class="alt">Har du redan ett konto? <a href="/login">Logga in</a></p>
+{% endblock %}

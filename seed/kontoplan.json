@@ -1,0 +1,2320 @@
+[
+ {
+  "nummer": 1010,
+  "namn": "Utvecklingsutgifter",
+  "grupp": 10
+ },
+ {
+  "nummer": 1019,
+  "namn": "Ackumulerade avskrivningar på balanserade utgifter",
+  "grupp": 10
+ },
+ {
+  "nummer": 1060,
+  "namn": "Hyresrätter, tomträtter och liknande",
+  "grupp": 10
+ },
+ {
+  "nummer": 1069,
+  "namn": "Ackumulerade avskrivningar på hyresrätter, tomträtter och liknande",
+  "grupp": 10
+ },
+ {
+  "nummer": 1110,
+  "namn": "Byggnader",
+  "grupp": 11
+ },
+ {
+  "nummer": 1119,
+  "namn": "Ackumulerade avskrivningar på byggnader",
+  "grupp": 11
+ },
+ {
+  "nummer": 1120,
+  "namn": "Förbättringsutgifter på annans fastighet",
+  "grupp": 11
+ },
+ {
+  "nummer": 1129,
+  "namn": "Ackumulerade avskrivningar på förbättringsutgifter på annans fastighet",
+  "grupp": 11
+ },
+ {
+  "nummer": 1130,
+  "namn": "Mark",
+  "grupp": 11
+ },
+ {
+  "nummer": 1150,
+  "namn": "Markanläggningar",
+  "grupp": 11
+ },
+ {
+  "nummer": 1159,
+  "namn": "Ackumulerade avskrivningar på markanläggningar",
+  "grupp": 11
+ },
+ {
+  "nummer": 1180,
+  "namn": "Pågående nyanläggningar och förskott för byggnader och mark",
+  "grupp": 11
+ },
+ {
+  "nummer": 1210,
+  "namn": "Maskiner och andra tekniska anläggningar",
+  "grupp": 12
+ },
+ {
+  "nummer": 1219,
+  "namn": "Ackumulerade avskrivningar på maskiner och andra tekniska anläggningar",
+  "grupp": 12
+ },
+ {
+  "nummer": 1220,
+  "namn": "Inventarier och verktyg",
+  "grupp": 12
+ },
+ {
+  "nummer": 1229,
+  "namn": "Ackumulerade avskrivningar på inventarier och verktyg",
+  "grupp": 12
+ },
+ {
+  "nummer": 1230,
+  "namn": "Installationer",
+  "grupp": 12
+ },
+ {
+  "nummer": 1239,
+  "namn": "Ackumulerade avskrivningar på installationer",
+  "grupp": 12
+ },
+ {
+  "nummer": 1240,
+  "namn": "Bilar och andra transportmedel",
+  "grupp": 12
+ },
+ {
+  "nummer": 1249,
+  "namn": "Ackumulerade avskrivningar på bilar och andra transportmedel",
+  "grupp": 12
+ },
+ {
+  "nummer": 1250,
+  "namn": "Datorer",
+  "grupp": 12
+ },
+ {
+  "nummer": 1259,
+  "namn": "Ackumulerade avskrivningar på datorer",
+  "grupp": 12
+ },
+ {
+  "nummer": 1260,
+  "namn": "Leasade tillgångar",
+  "grupp": 12
+ },
+ {
+  "nummer": 1269,
+  "namn": "Ackumulerade avskrivningar på leasade tillgångar",
+  "grupp": 12
+ },
+ {
+  "nummer": 1280,
+  "namn": "Pågående nyanläggningar och förskott för maskiner och inventarier",
+  "grupp": 12
+ },
+ {
+  "nummer": 1290,
+  "namn": "Övriga materiella anläggningstillgångar",
+  "grupp": 12
+ },
+ {
+  "nummer": 1299,
+  "namn": "Ackumulerade avskrivningar på övriga materiella anläggningstillgångar",
+  "grupp": 12
+ },
+ {
+  "nummer": 1310,
+  "namn": "Andelar i koncernföretag",
+  "grupp": 13
+ },
+ {
+  "nummer": 1318,
+  "namn": "Ackumulerade nedskrivningar av andelar i koncernföretag",
+  "grupp": 13
+ },
+ {
+  "nummer": 1350,
+  "namn": "Andelar och värdepapper i andra företag",
+  "grupp": 13
+ },
+ {
+  "nummer": 1380,
+  "namn": "Andra långfristiga fordringar",
+  "grupp": 13
+ },
+ {
+  "nummer": 1383,
+  "namn": "Lämnade depositioner, långfristiga",
+  "grupp": 13
+ },
+ {
+  "nummer": 1385,
+  "namn": "Värde av kapitalförsäkring",
+  "grupp": 13
+ },
+ {
+  "nummer": 1410,
+  "namn": "Lager av råvaror",
+  "grupp": 14
+ },
+ {
+  "nummer": 1419,
+  "namn": "Förändring av lager av råvaror",
+  "grupp": 14
+ },
+ {
+  "nummer": 1440,
+  "namn": "Produkter i arbete",
+  "grupp": 14
+ },
+ {
+  "nummer": 1449,
+  "namn": "Förändring av produkter i arbete",
+  "grupp": 14
+ },
+ {
+  "nummer": 1450,
+  "namn": "Lager av färdiga varor",
+  "grupp": 14
+ },
+ {
+  "nummer": 1459,
+  "namn": "Förändring av lager av färdiga varor",
+  "grupp": 14
+ },
+ {
+  "nummer": 1460,
+  "namn": "Lager av handelsvaror",
+  "grupp": 14
+ },
+ {
+  "nummer": 1469,
+  "namn": "Förändring av lager av handelsvaror",
+  "grupp": 14
+ },
+ {
+  "nummer": 1470,
+  "namn": "Pågående arbeten",
+  "grupp": 14
+ },
+ {
+  "nummer": 1479,
+  "namn": "Förändring av pågående arbeten",
+  "grupp": 14
+ },
+ {
+  "nummer": 1480,
+  "namn": "Förskott för varor och tjänster",
+  "grupp": 14
+ },
+ {
+  "nummer": 1510,
+  "namn": "Kundfordringar",
+  "grupp": 15
+ },
+ {
+  "nummer": 1515,
+  "namn": "Osäkra kundfordringar",
+  "grupp": 15
+ },
+ {
+  "nummer": 1519,
+  "namn": "Nedskrivning av kundfordringar",
+  "grupp": 15
+ },
+ {
+  "nummer": 1580,
+  "namn": "Fordringar för kontokort och kuponger",
+  "grupp": 15
+ },
+ {
+  "nummer": 1610,
+  "namn": "Kortfristiga fordringar hos anställda",
+  "grupp": 16
+ },
+ {
+  "nummer": 1611,
+  "namn": "Reseförskott",
+  "grupp": 16
+ },
+ {
+  "nummer": 1620,
+  "namn": "Upparbetad men ej fakturerad intäkt",
+  "grupp": 16
+ },
+ {
+  "nummer": 1630,
+  "namn": "Avräkning för skatter och avgifter (skattekonto)",
+  "grupp": 16
+ },
+ {
+  "nummer": 1640,
+  "namn": "Skattefordringar",
+  "grupp": 16
+ },
+ {
+  "nummer": 1650,
+  "namn": "Momsfordran",
+  "grupp": 16
+ },
+ {
+  "nummer": 1680,
+  "namn": "Andra kortfristiga fordringar",
+  "grupp": 16
+ },
+ {
+  "nummer": 1681,
+  "namn": "Utlägg för kunder",
+  "grupp": 16
+ },
+ {
+  "nummer": 1683,
+  "namn": "Derivat",
+  "grupp": 16
+ },
+ {
+  "nummer": 1684,
+  "namn": "Kortfristiga fordringar hos leverantörer",
+  "grupp": 16
+ },
+ {
+  "nummer": 1685,
+  "namn": "Kortfristiga fordringar hos delägare eller närstående",
+  "grupp": 16
+ },
+ {
+  "nummer": 1689,
+  "namn": "Övriga kortfristiga fordringar",
+  "grupp": 16
+ },
+ {
+  "nummer": 1690,
+  "namn": "Fordringar för tecknat men ej inbetalt aktiekapital",
+  "grupp": 16
+ },
+ {
+  "nummer": 1710,
+  "namn": "Förutbetalda hyreskostnader",
+  "grupp": 17
+ },
+ {
+  "nummer": 1720,
+  "namn": "Förutbetalda leasingavgifter, kortfristig del",
+  "grupp": 17
+ },
+ {
+  "nummer": 1730,
+  "namn": "Förutbetalda försäkringspremier",
+  "grupp": 17
+ },
+ {
+  "nummer": 1740,
+  "namn": "Förutbetalda räntekostnader",
+  "grupp": 17
+ },
+ {
+  "nummer": 1750,
+  "namn": "Upplupna hyresintäkter",
+  "grupp": 17
+ },
+ {
+  "nummer": 1760,
+  "namn": "Upplupna ränteintäkter",
+  "grupp": 17
+ },
+ {
+  "nummer": 1780,
+  "namn": "Upplupna avtalsintäkter",
+  "grupp": 17
+ },
+ {
+  "nummer": 1790,
+  "namn": "Övriga förutbetalda kostnader och upplupna intäkter",
+  "grupp": 17
+ },
+ {
+  "nummer": 1810,
+  "namn": "Andelar i börsnoterade företag",
+  "grupp": 18
+ },
+ {
+  "nummer": 1880,
+  "namn": "Andra kortfristiga placeringar",
+  "grupp": 18
+ },
+ {
+  "nummer": 1890,
+  "namn": "Nedskrivning av kortfristiga placeringar",
+  "grupp": 18
+ },
+ {
+  "nummer": 1910,
+  "namn": "Kassa",
+  "grupp": 19
+ },
+ {
+  "nummer": 1920,
+  "namn": "PlusGiro",
+  "grupp": 19
+ },
+ {
+  "nummer": 1930,
+  "namn": "Företagskonto/checkkonto/affärskonto",
+  "grupp": 19
+ },
+ {
+  "nummer": 1940,
+  "namn": "Övriga bankkonton",
+  "grupp": 19
+ },
+ {
+  "nummer": 1980,
+  "namn": "Valutakonton",
+  "grupp": 19
+ },
+ {
+  "nummer": 2010,
+  "namn": "Eget kapital, delägare 1",
+  "grupp": 20
+ },
+ {
+  "nummer": 2011,
+  "namn": "Egna varuuttag",
+  "grupp": 20
+ },
+ {
+  "nummer": 2012,
+  "namn": "Avräkning för skatter och avgifter (skattekonto)",
+  "grupp": 20
+ },
+ {
+  "nummer": 2013,
+  "namn": "Övriga egna uttag",
+  "grupp": 20
+ },
+ {
+  "nummer": 2017,
+  "namn": "Årets kapitaltillskott",
+  "grupp": 20
+ },
+ {
+  "nummer": 2018,
+  "namn": "Övriga egna insättningar",
+  "grupp": 20
+ },
+ {
+  "nummer": 2019,
+  "namn": "Årets resultat, delägare 1",
+  "grupp": 20
+ },
+ {
+  "nummer": 2020,
+  "namn": "Eget kapital, delägare 2",
+  "grupp": 20
+ },
+ {
+  "nummer": 2029,
+  "namn": "Årets resultat, delägare 2",
+  "grupp": 20
+ },
+ {
+  "nummer": 2050,
+  "namn": "Avsättning till expansionsfond",
+  "grupp": 20
+ },
+ {
+  "nummer": 2081,
+  "namn": "Aktiekapital",
+  "grupp": 20
+ },
+ {
+  "nummer": 2082,
+  "namn": "Ej registrerat aktiekapital",
+  "grupp": 20
+ },
+ {
+  "nummer": 2085,
+  "namn": "Uppskrivningsfond",
+  "grupp": 20
+ },
+ {
+  "nummer": 2086,
+  "namn": "Reservfond",
+  "grupp": 20
+ },
+ {
+  "nummer": 2087,
+  "namn": "Insatsemission",
+  "grupp": 20
+ },
+ {
+  "nummer": 2089,
+  "namn": "Fond för utvecklingsutgifter",
+  "grupp": 20
+ },
+ {
+  "nummer": 2091,
+  "namn": "Balanserad vinst eller förlust",
+  "grupp": 20
+ },
+ {
+  "nummer": 2093,
+  "namn": "Erhållna aktieägartillskott",
+  "grupp": 20
+ },
+ {
+  "nummer": 2094,
+  "namn": "Egna aktier",
+  "grupp": 20
+ },
+ {
+  "nummer": 2097,
+  "namn": "Överkursfond",
+  "grupp": 20
+ },
+ {
+  "nummer": 2098,
+  "namn": "Vinst eller förlust från föregående år",
+  "grupp": 20
+ },
+ {
+  "nummer": 2099,
+  "namn": "Årets resultat",
+  "grupp": 20
+ },
+ {
+  "nummer": 2110,
+  "namn": "Periodiseringsfonder",
+  "grupp": 21
+ },
+ {
+  "nummer": 2120,
+  "namn": "Periodiseringsfond 2020",
+  "grupp": 21
+ },
+ {
+  "nummer": 2121,
+  "namn": "Periodiseringsfond 2021",
+  "grupp": 21
+ },
+ {
+  "nummer": 2122,
+  "namn": "Periodiseringsfond 2022",
+  "grupp": 21
+ },
+ {
+  "nummer": 2123,
+  "namn": "Periodiseringsfond 2023",
+  "grupp": 21
+ },
+ {
+  "nummer": 2124,
+  "namn": "Periodiseringsfond 2024",
+  "grupp": 21
+ },
+ {
+  "nummer": 2125,
+  "namn": "Periodiseringsfond 2025",
+  "grupp": 21
+ },
+ {
+  "nummer": 2126,
+  "namn": "Periodiseringsfond 2026",
+  "grupp": 21
+ },
+ {
+  "nummer": 2128,
+  "namn": "Periodiseringsfond 2018",
+  "grupp": 21
+ },
+ {
+  "nummer": 2129,
+  "namn": "Periodiseringsfond 2019",
+  "grupp": 21
+ },
+ {
+  "nummer": 2150,
+  "namn": "Ackumulerade överavskrivningar",
+  "grupp": 21
+ },
+ {
+  "nummer": 2153,
+  "namn": "Ackumulerade överavskrivningar på maskiner och inventarier",
+  "grupp": 21
+ },
+ {
+  "nummer": 2220,
+  "namn": "Avsättningar för garantier",
+  "grupp": 22
+ },
+ {
+  "nummer": 2240,
+  "namn": "Avsättningar för uppskjutna skatter",
+  "grupp": 22
+ },
+ {
+  "nummer": 2290,
+  "namn": "Övriga avsättningar",
+  "grupp": 22
+ },
+ {
+  "nummer": 2330,
+  "namn": "Checkräkningskredit",
+  "grupp": 23
+ },
+ {
+  "nummer": 2350,
+  "namn": "Andra långfristiga skulder till kreditinstitut",
+  "grupp": 23
+ },
+ {
+  "nummer": 2390,
+  "namn": "Övriga långfristiga skulder",
+  "grupp": 23
+ },
+ {
+  "nummer": 2393,
+  "namn": "Lån från närstående personer, långfristig del",
+  "grupp": 23
+ },
+ {
+  "nummer": 2410,
+  "namn": "Andra kortfristiga låneskulder till kreditinstitut",
+  "grupp": 24
+ },
+ {
+  "nummer": 2417,
+  "namn": "Kortfristig del av långfristiga skulder till kreditinstitut",
+  "grupp": 24
+ },
+ {
+  "nummer": 2420,
+  "namn": "Förskott från kunder",
+  "grupp": 24
+ },
+ {
+  "nummer": 2440,
+  "namn": "Leverantörsskulder",
+  "grupp": 24
+ },
+ {
+  "nummer": 2445,
+  "namn": "Tvistiga leverantörsskulder",
+  "grupp": 24
+ },
+ {
+  "nummer": 2450,
+  "namn": "Fakturerad men ej upparbetad intäkt",
+  "grupp": 24
+ },
+ {
+  "nummer": 2480,
+  "namn": "Checkräkningskredit, kortfristig",
+  "grupp": 24
+ },
+ {
+  "nummer": 2490,
+  "namn": "Övriga kortfristiga skulder till kreditinstitut, kunder och leverantörer",
+  "grupp": 24
+ },
+ {
+  "nummer": 2510,
+  "namn": "Skatteskulder",
+  "grupp": 25
+ },
+ {
+  "nummer": 2512,
+  "namn": "Beräknad inkomstskatt",
+  "grupp": 25
+ },
+ {
+  "nummer": 2513,
+  "namn": "Beräknad fastighetsskatt/fastighetsavgift",
+  "grupp": 25
+ },
+ {
+  "nummer": 2514,
+  "namn": "Beräknad särskild löneskatt på pensionskostnader",
+  "grupp": 25
+ },
+ {
+  "nummer": 2518,
+  "namn": "Betald F-skatt",
+  "grupp": 25
+ },
+ {
+  "nummer": 2610,
+  "namn": "Utgående moms, 25 %",
+  "grupp": 26
+ },
+ {
+  "nummer": 2611,
+  "namn": "Utgående moms på försäljning inom Sverige, 25 %",
+  "grupp": 26
+ },
+ {
+  "nummer": 2612,
+  "namn": "Utgående moms på egna uttag, 25 %",
+  "grupp": 26
+ },
+ {
+  "nummer": 2614,
+  "namn": "Utgående moms, omvänd betalningsskyldighet, 25 %",
+  "grupp": 26
+ },
+ {
+  "nummer": 2615,
+  "namn": "Utgående moms import av varor, 25 %",
+  "grupp": 26
+ },
+ {
+  "nummer": 2616,
+  "namn": "Utgående moms VMB 25 %",
+  "grupp": 26
+ },
+ {
+  "nummer": 2618,
+  "namn": "Vilande utgående moms, 25 %",
+  "grupp": 26
+ },
+ {
+  "nummer": 2620,
+  "namn": "Utgående moms, 12 %",
+  "grupp": 26
+ },
+ {
+  "nummer": 2621,
+  "namn": "Utgående moms på försäljning inom Sverige, 12 %",
+  "grupp": 26
+ },
+ {
+  "nummer": 2622,
+  "namn": "Utgående moms på egna uttag, 12 %",
+  "grupp": 26
+ },
+ {
+  "nummer": 2624,
+  "namn": "Utgående moms, omvänd betalningsskyldighet, 12 %",
+  "grupp": 26
+ },
+ {
+  "nummer": 2625,
+  "namn": "Utgående moms import av varor, 12 %",
+  "grupp": 26
+ },
+ {
+  "nummer": 2630,
+  "namn": "Utgående moms, 6 %",
+  "grupp": 26
+ },
+ {
+  "nummer": 2631,
+  "namn": "Utgående moms på försäljning inom Sverige, 6 %",
+  "grupp": 26
+ },
+ {
+  "nummer": 2632,
+  "namn": "Utgående moms på egna uttag, 6 %",
+  "grupp": 26
+ },
+ {
+  "nummer": 2634,
+  "namn": "Utgående moms, omvänd betalningsskyldighet, 6 %",
+  "grupp": 26
+ },
+ {
+  "nummer": 2635,
+  "namn": "Utgående moms import av varor, 6 %",
+  "grupp": 26
+ },
+ {
+  "nummer": 2640,
+  "namn": "Ingående moms",
+  "grupp": 26
+ },
+ {
+  "nummer": 2641,
+  "namn": "Debiterad ingående moms",
+  "grupp": 26
+ },
+ {
+  "nummer": 2642,
+  "namn": "Debiterad ingående moms i anslutning till frivillig betalningsskyldighet",
+  "grupp": 26
+ },
+ {
+  "nummer": 2645,
+  "namn": "Beräknad ingående moms på förvärv från utlandet",
+  "grupp": 26
+ },
+ {
+  "nummer": 2647,
+  "namn": "Ingående moms, omvänd betalningsskyldighet varor och tjänster i Sverige",
+  "grupp": 26
+ },
+ {
+  "nummer": 2648,
+  "namn": "Vilande ingående moms",
+  "grupp": 26
+ },
+ {
+  "nummer": 2649,
+  "namn": "Ingående moms, blandad verksamhet",
+  "grupp": 26
+ },
+ {
+  "nummer": 2650,
+  "namn": "Redovisningskonto för moms",
+  "grupp": 26
+ },
+ {
+  "nummer": 2660,
+  "namn": "Särskilda punktskatter",
+  "grupp": 26
+ },
+ {
+  "nummer": 2710,
+  "namn": "Personalskatt",
+  "grupp": 27
+ },
+ {
+  "nummer": 2730,
+  "namn": "Lagstadgade sociala avgifter och särskild löneskatt",
+  "grupp": 27
+ },
+ {
+  "nummer": 2731,
+  "namn": "Avräkning lagstadgade sociala avgifter",
+  "grupp": 27
+ },
+ {
+  "nummer": 2732,
+  "namn": "Avräkning särskild löneskatt",
+  "grupp": 27
+ },
+ {
+  "nummer": 2740,
+  "namn": "Avtalade sociala avgifter",
+  "grupp": 27
+ },
+ {
+  "nummer": 2790,
+  "namn": "Övriga löneavdrag",
+  "grupp": 27
+ },
+ {
+  "nummer": 2820,
+  "namn": "Kortfristiga skulder till anställda",
+  "grupp": 28
+ },
+ {
+  "nummer": 2822,
+  "namn": "Reseräkningar",
+  "grupp": 28
+ },
+ {
+  "nummer": 2840,
+  "namn": "Kortfristiga låneskulder",
+  "grupp": 28
+ },
+ {
+  "nummer": 2850,
+  "namn": "Avräkning för skatter och avgifter (skattekonto)",
+  "grupp": 28
+ },
+ {
+  "nummer": 2890,
+  "namn": "Övriga kortfristiga skulder",
+  "grupp": 28
+ },
+ {
+  "nummer": 2893,
+  "namn": "Skulder till närstående personer, kortfristig del",
+  "grupp": 28
+ },
+ {
+  "nummer": 2898,
+  "namn": "Outtagen vinstutdelning",
+  "grupp": 28
+ },
+ {
+  "nummer": 2899,
+  "namn": "Övriga kortfristiga skulder",
+  "grupp": 28
+ },
+ {
+  "nummer": 2910,
+  "namn": "Upplupna löner",
+  "grupp": 29
+ },
+ {
+  "nummer": 2920,
+  "namn": "Upplupna semesterlöner",
+  "grupp": 29
+ },
+ {
+  "nummer": 2930,
+  "namn": "Upplupna pensionskostnader",
+  "grupp": 29
+ },
+ {
+  "nummer": 2940,
+  "namn": "Upplupna lagstadgade sociala och andra avgifter",
+  "grupp": 29
+ },
+ {
+  "nummer": 2941,
+  "namn": "Beräknade upplupna lagstadgade sociala avgifter",
+  "grupp": 29
+ },
+ {
+  "nummer": 2960,
+  "namn": "Upplupna räntekostnader",
+  "grupp": 29
+ },
+ {
+  "nummer": 2970,
+  "namn": "Förutbetalda intäkter",
+  "grupp": 29
+ },
+ {
+  "nummer": 2971,
+  "namn": "Förutbetalda hyresintäkter",
+  "grupp": 29
+ },
+ {
+  "nummer": 2980,
+  "namn": "Upplupna avtalskostnader",
+  "grupp": 29
+ },
+ {
+  "nummer": 2990,
+  "namn": "Övriga upplupna kostnader och förutbetalda intäkter",
+  "grupp": 29
+ },
+ {
+  "nummer": 2991,
+  "namn": "Beräknat arvode för bokslut",
+  "grupp": 29
+ },
+ {
+  "nummer": 2992,
+  "namn": "Beräknat arvode för revision",
+  "grupp": 29
+ },
+ {
+  "nummer": 2999,
+  "namn": "OBS-konto",
+  "grupp": 29
+ },
+ {
+  "nummer": 3000,
+  "namn": "Försäljning inom Sverige",
+  "grupp": 30
+ },
+ {
+  "nummer": 3001,
+  "namn": "Försäljning inom Sverige, 25 % moms",
+  "grupp": 30,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 3002,
+  "namn": "Försäljning inom Sverige, 12 % moms",
+  "grupp": 30,
+  "moms_sats": 12
+ },
+ {
+  "nummer": 3003,
+  "namn": "Försäljning inom Sverige, 6 % moms",
+  "grupp": 30,
+  "moms_sats": 6
+ },
+ {
+  "nummer": 3004,
+  "namn": "Försäljning inom Sverige, momsfri",
+  "grupp": 30,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 3100,
+  "namn": "Försäljning av varor utanför Sverige",
+  "grupp": 31
+ },
+ {
+  "nummer": 3105,
+  "namn": "Försäljning varor till land utanför EU",
+  "grupp": 31,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 3106,
+  "namn": "Försäljning varor till annat EU-land, momspliktig",
+  "grupp": 31,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 3108,
+  "namn": "Försäljning varor till annat EU-land, momsfri",
+  "grupp": 31,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 3200,
+  "namn": "Försäljning VMB och omvänd moms",
+  "grupp": 32
+ },
+ {
+  "nummer": 3231,
+  "namn": "Försäljning inom byggsektorn, omvänd betalningsskyldighet moms",
+  "grupp": 32,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 3300,
+  "namn": "Försäljning av tjänster utanför Sverige",
+  "grupp": 33
+ },
+ {
+  "nummer": 3305,
+  "namn": "Försäljning tjänster till land utanför EU",
+  "grupp": 33,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 3308,
+  "namn": "Försäljning tjänster till annat EU-land",
+  "grupp": 33,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 3400,
+  "namn": "Försäljning, egna uttag",
+  "grupp": 34
+ },
+ {
+  "nummer": 3401,
+  "namn": "Egna uttag momspliktiga, 25 %",
+  "grupp": 34,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 3402,
+  "namn": "Egna uttag momspliktiga, 12 %",
+  "grupp": 34,
+  "moms_sats": 12
+ },
+ {
+  "nummer": 3403,
+  "namn": "Egna uttag momspliktiga, 6 %",
+  "grupp": 34,
+  "moms_sats": 6
+ },
+ {
+  "nummer": 3404,
+  "namn": "Egna uttag, momsfria",
+  "grupp": 34,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 3500,
+  "namn": "Fakturerade kostnader",
+  "grupp": 35
+ },
+ {
+  "nummer": 3520,
+  "namn": "Fakturerade frakter",
+  "grupp": 35,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 3540,
+  "namn": "Faktureringsavgifter",
+  "grupp": 35,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 3550,
+  "namn": "Fakturerade resekostnader",
+  "grupp": 35,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 3590,
+  "namn": "Övriga fakturerade kostnader",
+  "grupp": 35,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 3600,
+  "namn": "Rörelsens sidointäkter",
+  "grupp": 36
+ },
+ {
+  "nummer": 3610,
+  "namn": "Försäljning av material",
+  "grupp": 36,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 3690,
+  "namn": "Övriga sidointäkter",
+  "grupp": 36
+ },
+ {
+  "nummer": 3700,
+  "namn": "Intäktskorrigeringar",
+  "grupp": 37
+ },
+ {
+  "nummer": 3730,
+  "namn": "Lämnade rabatter",
+  "grupp": 37
+ },
+ {
+  "nummer": 3740,
+  "namn": "Öres- och kronutjämning",
+  "grupp": 37
+ },
+ {
+  "nummer": 3790,
+  "namn": "Övriga intäktskorrigeringar",
+  "grupp": 37
+ },
+ {
+  "nummer": 3900,
+  "namn": "Övriga rörelseintäkter",
+  "grupp": 39
+ },
+ {
+  "nummer": 3910,
+  "namn": "Hyres- och arrendeintäkter",
+  "grupp": 39
+ },
+ {
+  "nummer": 3911,
+  "namn": "Hyresintäkter",
+  "grupp": 39
+ },
+ {
+  "nummer": 3920,
+  "namn": "Provisionsintäkter, licensintäkter och royalties",
+  "grupp": 39
+ },
+ {
+  "nummer": 3930,
+  "namn": "Påminnelseavgifter på intäkter (kundfakturor)",
+  "grupp": 39,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 3950,
+  "namn": "Återvunna, tidigare avskrivna kundfordringar",
+  "grupp": 39
+ },
+ {
+  "nummer": 3960,
+  "namn": "Valutakursvinster på fordringar och skulder av rörelsekaraktär",
+  "grupp": 39
+ },
+ {
+  "nummer": 3970,
+  "namn": "Vinst vid avyttring av immateriella och materiella anläggningstillgångar",
+  "grupp": 39
+ },
+ {
+  "nummer": 3972,
+  "namn": "Vinst vid avyttring av byggnader och mark",
+  "grupp": 39
+ },
+ {
+  "nummer": 3973,
+  "namn": "Vinst vid avyttring av maskiner och inventarier",
+  "grupp": 39
+ },
+ {
+  "nummer": 3980,
+  "namn": "Erhållna offentliga stöd m.m.",
+  "grupp": 39
+ },
+ {
+  "nummer": 3990,
+  "namn": "Övriga ersättningar och intäkter",
+  "grupp": 39
+ },
+ {
+  "nummer": 3997,
+  "namn": "Sjuklöneersättning",
+  "grupp": 39
+ },
+ {
+  "nummer": 4000,
+  "namn": "Inköp av varor från Sverige",
+  "grupp": 40,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 4200,
+  "namn": "Sålda varor VMB",
+  "grupp": 42
+ },
+ {
+  "nummer": 4400,
+  "namn": "Momspliktiga inköp i Sverige",
+  "grupp": 44
+ },
+ {
+  "nummer": 4415,
+  "namn": "Inköpta varor i Sverige, omvänd betalningsskyldighet, 25 % moms",
+  "grupp": 44,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 4425,
+  "namn": "Inköpta tjänster i Sverige, omvänd betalningsskyldighet, 25 % moms",
+  "grupp": 44,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 4500,
+  "namn": "Övriga momspliktiga inköp",
+  "grupp": 45
+ },
+ {
+  "nummer": 4515,
+  "namn": "Inköp av varor från annat EU-land, 25 %",
+  "grupp": 45,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 4516,
+  "namn": "Inköp av varor från annat EU-land, 12 %",
+  "grupp": 45,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 4517,
+  "namn": "Inköp av varor från annat EU-land, 6 %",
+  "grupp": 45,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 4518,
+  "namn": "Inköp av varor från annat EU-land, momsfri",
+  "grupp": 45,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 4531,
+  "namn": "Inköp av tjänster från ett land utanför EU, 25 % moms",
+  "grupp": 45,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 4535,
+  "namn": "Inköp av tjänster från annat EU-land, 25 %",
+  "grupp": 45,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 4536,
+  "namn": "Inköp av tjänster från annat EU-land, 12 %",
+  "grupp": 45,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 4537,
+  "namn": "Inköp av tjänster från annat EU-land, 6 %",
+  "grupp": 45,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 4538,
+  "namn": "Inköp av tjänster från annat EU-land, momsfri",
+  "grupp": 45,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 4545,
+  "namn": "Import av varor, 25 % moms",
+  "grupp": 45,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 4546,
+  "namn": "Import av varor, 12 % moms",
+  "grupp": 45,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 4547,
+  "namn": "Import av varor, 6 % moms",
+  "grupp": 45,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 4600,
+  "namn": "Legoarbeten och underentreprenader",
+  "grupp": 46,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 4700,
+  "namn": "Reduktion av inköpspriser",
+  "grupp": 47
+ },
+ {
+  "nummer": 4730,
+  "namn": "Erhållna rabatter",
+  "grupp": 47
+ },
+ {
+  "nummer": 4900,
+  "namn": "Förändring av lager",
+  "grupp": 49
+ },
+ {
+  "nummer": 4910,
+  "namn": "Förändring av lager av råvaror",
+  "grupp": 49
+ },
+ {
+  "nummer": 4960,
+  "namn": "Förändring av lager av handelsvaror",
+  "grupp": 49
+ },
+ {
+  "nummer": 4970,
+  "namn": "Förändring av pågående arbeten, nedlagda kostnader",
+  "grupp": 49
+ },
+ {
+  "nummer": 5010,
+  "namn": "Lokalhyra",
+  "grupp": 50,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5020,
+  "namn": "El för belysning",
+  "grupp": 50,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5030,
+  "namn": "Värme",
+  "grupp": 50,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5040,
+  "namn": "Vatten och avlopp",
+  "grupp": 50,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5060,
+  "namn": "Städning och renhållning",
+  "grupp": 50,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5070,
+  "namn": "Reparation och underhåll av lokaler",
+  "grupp": 50,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5090,
+  "namn": "Övriga lokalkostnader",
+  "grupp": 50,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5170,
+  "namn": "Reparation och underhåll av fastighet",
+  "grupp": 51,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5190,
+  "namn": "Övriga fastighetskostnader",
+  "grupp": 51,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5191,
+  "namn": "Fastighetsskatt/fastighetsavgift",
+  "grupp": 51,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 5192,
+  "namn": "Fastighetsförsäkringspremier",
+  "grupp": 51,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 5210,
+  "namn": "Hyra av maskiner och andra tekniska anläggningar",
+  "grupp": 52,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5220,
+  "namn": "Hyra av inventarier och verktyg",
+  "grupp": 52,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5250,
+  "namn": "Hyra av datorer",
+  "grupp": 52,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5290,
+  "namn": "Övriga hyreskostnader för anläggningstillgångar",
+  "grupp": 52,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5310,
+  "namn": "El för drift",
+  "grupp": 53,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5390,
+  "namn": "Övriga energikostnader",
+  "grupp": 53,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5410,
+  "namn": "Förbrukningsinventarier",
+  "grupp": 54,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5411,
+  "namn": "Förbrukningsinventarier med en livslängd på mer än ett år",
+  "grupp": 54,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5412,
+  "namn": "Förbrukningsinventarier med en livslängd på ett år eller mindre",
+  "grupp": 54,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5420,
+  "namn": "Programvaror",
+  "grupp": 54,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5430,
+  "namn": "Transportinventarier",
+  "grupp": 54,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5440,
+  "namn": "Förbrukningsemballage",
+  "grupp": 54,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5460,
+  "namn": "Förbrukningsmaterial",
+  "grupp": 54,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5480,
+  "namn": "Arbetskläder och skyddsmaterial",
+  "grupp": 54,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5490,
+  "namn": "Övriga förbrukningsinventarier och förbrukningsmaterial",
+  "grupp": 54,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5510,
+  "namn": "Reparation och underhåll av maskiner och andra tekniska anläggningar",
+  "grupp": 55,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5520,
+  "namn": "Reparation och underhåll av inventarier, verktyg och datorer m.m.",
+  "grupp": 55,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5590,
+  "namn": "Övriga kostnader för reparation och underhåll",
+  "grupp": 55,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5610,
+  "namn": "Personbilskostnader",
+  "grupp": 56
+ },
+ {
+  "nummer": 5611,
+  "namn": "Drivmedel för personbilar",
+  "grupp": 56,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5612,
+  "namn": "Försäkring och skatt för personbilar",
+  "grupp": 56,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 5613,
+  "namn": "Reparation och underhåll av personbilar",
+  "grupp": 56,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5615,
+  "namn": "Leasing av personbilar",
+  "grupp": 56,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5616,
+  "namn": "Trängselskatt, avdragsgill",
+  "grupp": 56,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 5619,
+  "namn": "Övriga personbilskostnader",
+  "grupp": 56,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5690,
+  "namn": "Övriga kostnader för transportmedel",
+  "grupp": 56,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5710,
+  "namn": "Frakter, transporter och försäkringar vid varudistribution",
+  "grupp": 57,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5720,
+  "namn": "Tull- och speditionskostnader m.m.",
+  "grupp": 57,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 5790,
+  "namn": "Övriga kostnader för frakter och transporter",
+  "grupp": 57,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5800,
+  "namn": "Resekostnader",
+  "grupp": 58
+ },
+ {
+  "nummer": 5810,
+  "namn": "Biljetter",
+  "grupp": 58,
+  "moms_sats": 6
+ },
+ {
+  "nummer": 5820,
+  "namn": "Hyrbilskostnader",
+  "grupp": 58,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5830,
+  "namn": "Kost och logi",
+  "grupp": 58,
+  "moms_sats": 12
+ },
+ {
+  "nummer": 5831,
+  "namn": "Kost och logi i Sverige",
+  "grupp": 58,
+  "moms_sats": 12
+ },
+ {
+  "nummer": 5832,
+  "namn": "Kost och logi i utlandet",
+  "grupp": 58,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 5890,
+  "namn": "Övriga resekostnader",
+  "grupp": 58,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5900,
+  "namn": "Reklam och PR",
+  "grupp": 59
+ },
+ {
+  "nummer": 5910,
+  "namn": "Annonsering",
+  "grupp": 59,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5930,
+  "namn": "Reklamtrycksaker och direktreklam",
+  "grupp": 59,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5940,
+  "namn": "Utställningar och mässor",
+  "grupp": 59,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5960,
+  "namn": "Varuprover, reklamgåvor, presentreklam och tävlingar",
+  "grupp": 59,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5970,
+  "namn": "Film-, radio-, TV- och Internetreklam",
+  "grupp": 59,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5980,
+  "namn": "PR, institutionell reklam och sponsring",
+  "grupp": 59,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 5990,
+  "namn": "Övriga kostnader för reklam och PR",
+  "grupp": 59,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 6040,
+  "namn": "Kontokortsavgifter",
+  "grupp": 60,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 6050,
+  "namn": "Försäljningsprovisioner",
+  "grupp": 60,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 6060,
+  "namn": "Kreditförsäljningskostnader",
+  "grupp": 60
+ },
+ {
+  "nummer": 6062,
+  "namn": "Inkasso och KFM-avgifter",
+  "grupp": 60,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 6070,
+  "namn": "Representation",
+  "grupp": 60
+ },
+ {
+  "nummer": 6071,
+  "namn": "Representation, avdragsgill",
+  "grupp": 60,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 6072,
+  "namn": "Representation, ej avdragsgill",
+  "grupp": 60,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 6090,
+  "namn": "Övriga försäljningskostnader",
+  "grupp": 60,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 6110,
+  "namn": "Kontorsmateriel",
+  "grupp": 61,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 6150,
+  "namn": "Trycksaker",
+  "grupp": 61,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 6210,
+  "namn": "Telekommunikation",
+  "grupp": 62,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 6211,
+  "namn": "Fast telefoni",
+  "grupp": 62,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 6212,
+  "namn": "Mobiltelefon",
+  "grupp": 62,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 6230,
+  "namn": "Datakommunikation",
+  "grupp": 62,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 6250,
+  "namn": "Postbefordran",
+  "grupp": 62,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 6310,
+  "namn": "Företagsförsäkringar",
+  "grupp": 63,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 6320,
+  "namn": "Självrisker vid skada",
+  "grupp": 63,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 6350,
+  "namn": "Förluster på kundfordringar",
+  "grupp": 63
+ },
+ {
+  "nummer": 6351,
+  "namn": "Konstaterade förluster på kundfordringar",
+  "grupp": 63
+ },
+ {
+  "nummer": 6352,
+  "namn": "Befarade förluster på kundfordringar",
+  "grupp": 63
+ },
+ {
+  "nummer": 6390,
+  "namn": "Övriga riskkostnader",
+  "grupp": 63,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 6410,
+  "namn": "Styrelsearvoden som inte är lön",
+  "grupp": 64,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 6420,
+  "namn": "Ersättningar till revisor",
+  "grupp": 64,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 6430,
+  "namn": "Management fees",
+  "grupp": 64,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 6440,
+  "namn": "Årsredovisning och delårsrapporter",
+  "grupp": 64,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 6450,
+  "namn": "Bolagsstämma/års- eller föreningsstämma",
+  "grupp": 64,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 6490,
+  "namn": "Övriga förvaltningskostnader",
+  "grupp": 64,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 6530,
+  "namn": "Redovisningstjänster",
+  "grupp": 65,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 6540,
+  "namn": "IT-tjänster",
+  "grupp": 65,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 6550,
+  "namn": "Konsultarvoden",
+  "grupp": 65,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 6560,
+  "namn": "Serviceavgifter till branschorganisationer",
+  "grupp": 65,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 6570,
+  "namn": "Bankkostnader",
+  "grupp": 65,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 6580,
+  "namn": "Advokat- och rättegångskostnader",
+  "grupp": 65,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 6590,
+  "namn": "Övriga externa tjänster",
+  "grupp": 65,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 6910,
+  "namn": "Licensavgifter och royalties",
+  "grupp": 69,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 6950,
+  "namn": "Tillsynsavgifter myndigheter",
+  "grupp": 69,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 6970,
+  "namn": "Tidningar, tidskrifter och facklitteratur",
+  "grupp": 69,
+  "moms_sats": 6
+ },
+ {
+  "nummer": 6980,
+  "namn": "Föreningsavgifter",
+  "grupp": 69,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 6981,
+  "namn": "Föreningsavgifter, avdragsgilla",
+  "grupp": 69,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 6982,
+  "namn": "Föreningsavgifter, ej avdragsgilla",
+  "grupp": 69,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 6990,
+  "namn": "Övriga externa kostnader",
+  "grupp": 69,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 6991,
+  "namn": "Övriga externa kostnader, avdragsgilla",
+  "grupp": 69,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 6992,
+  "namn": "Övriga externa kostnader, ej avdragsgilla",
+  "grupp": 69,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 6993,
+  "namn": "Lämnade bidrag och gåvor",
+  "grupp": 69,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 6999,
+  "namn": "Ingående moms, blandad verksamhet",
+  "grupp": 69
+ },
+ {
+  "nummer": 7010,
+  "namn": "Löner till kollektivanställda",
+  "grupp": 70
+ },
+ {
+  "nummer": 7090,
+  "namn": "Förändring av semesterlöneskuld",
+  "grupp": 70
+ },
+ {
+  "nummer": 7210,
+  "namn": "Löner till tjänstemän",
+  "grupp": 72
+ },
+ {
+  "nummer": 7220,
+  "namn": "Löner till företagsledare",
+  "grupp": 72
+ },
+ {
+  "nummer": 7240,
+  "namn": "Styrelsearvoden",
+  "grupp": 72
+ },
+ {
+  "nummer": 7281,
+  "namn": "Sjuklöner till tjänstemän",
+  "grupp": 72
+ },
+ {
+  "nummer": 7285,
+  "namn": "Semesterlöner till tjänstemän",
+  "grupp": 72
+ },
+ {
+  "nummer": 7290,
+  "namn": "Förändring av semesterlöneskuld",
+  "grupp": 72
+ },
+ {
+  "nummer": 7321,
+  "namn": "Skattefria traktamenten, Sverige",
+  "grupp": 73
+ },
+ {
+  "nummer": 7322,
+  "namn": "Skattepliktiga traktamenten, Sverige",
+  "grupp": 73
+ },
+ {
+  "nummer": 7331,
+  "namn": "Skattefria bilersättningar",
+  "grupp": 73
+ },
+ {
+  "nummer": 7332,
+  "namn": "Skattepliktiga bilersättningar",
+  "grupp": 73
+ },
+ {
+  "nummer": 7385,
+  "namn": "Kostnader för fri bil",
+  "grupp": 73
+ },
+ {
+  "nummer": 7399,
+  "namn": "Motkonto skattepliktiga förmåner",
+  "grupp": 73
+ },
+ {
+  "nummer": 7410,
+  "namn": "Pensionsförsäkringspremier",
+  "grupp": 74,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 7510,
+  "namn": "Lagstadgade sociala avgifter",
+  "grupp": 75
+ },
+ {
+  "nummer": 7511,
+  "namn": "Sociala avgifter för löner och ersättningar",
+  "grupp": 75
+ },
+ {
+  "nummer": 7512,
+  "namn": "Sociala avgifter för förmånsvärden",
+  "grupp": 75
+ },
+ {
+  "nummer": 7519,
+  "namn": "Sociala avgifter för semester- och löneskulder",
+  "grupp": 75
+ },
+ {
+  "nummer": 7530,
+  "namn": "Särskild löneskatt",
+  "grupp": 75
+ },
+ {
+  "nummer": 7533,
+  "namn": "Särskild löneskatt för pensionskostnader",
+  "grupp": 75
+ },
+ {
+  "nummer": 7570,
+  "namn": "Premier för arbetsmarknadsförsäkringar",
+  "grupp": 75,
+  "moms_sats": 0
+ },
+ {
+  "nummer": 7610,
+  "namn": "Utbildning",
+  "grupp": 76,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 7620,
+  "namn": "Sjuk- och hälsovård",
+  "grupp": 76
+ },
+ {
+  "nummer": 7630,
+  "namn": "Personalrepresentation",
+  "grupp": 76
+ },
+ {
+  "nummer": 7631,
+  "namn": "Personalrepresentation, avdragsgill",
+  "grupp": 76,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 7632,
+  "namn": "Personalrepresentation, ej avdragsgill",
+  "grupp": 76,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 7690,
+  "namn": "Övriga personalkostnader",
+  "grupp": 76,
+  "moms_sats": 25
+ },
+ {
+  "nummer": 7730,
+  "namn": "Nedskrivningar av maskiner och inventarier",
+  "grupp": 77
+ },
+ {
+  "nummer": 7740,
+  "namn": "Nedskrivningar av vissa omsättningstillgångar",
+  "grupp": 77
+ },
+ {
+  "nummer": 7810,
+  "namn": "Avskrivningar på immateriella anläggningstillgångar",
+  "grupp": 78
+ },
+ {
+  "nummer": 7811,
+  "namn": "Avskrivningar på balanserade utgifter",
+  "grupp": 78
+ },
+ {
+  "nummer": 7816,
+  "namn": "Avskrivningar på hyresrätter",
+  "grupp": 78
+ },
+ {
+  "nummer": 7820,
+  "namn": "Avskrivningar på byggnader och markanläggningar",
+  "grupp": 78
+ },
+ {
+  "nummer": 7821,
+  "namn": "Avskrivningar på byggnader",
+  "grupp": 78
+ },
+ {
+  "nummer": 7824,
+  "namn": "Avskrivningar på markanläggningar",
+  "grupp": 78
+ },
+ {
+  "nummer": 7830,
+  "namn": "Avskrivningar på maskiner och inventarier",
+  "grupp": 78
+ },
+ {
+  "nummer": 7831,
+  "namn": "Avskrivningar på maskiner och andra tekniska anläggningar",
+  "grupp": 78
+ },
+ {
+  "nummer": 7832,
+  "namn": "Avskrivningar på inventarier och verktyg",
+  "grupp": 78
+ },
+ {
+  "nummer": 7833,
+  "namn": "Avskrivningar på installationer",
+  "grupp": 78
+ },
+ {
+  "nummer": 7834,
+  "namn": "Avskrivningar på bilar och andra transportmedel",
+  "grupp": 78
+ },
+ {
+  "nummer": 7835,
+  "namn": "Avskrivningar på datorer",
+  "grupp": 78
+ },
+ {
+  "nummer": 7836,
+  "namn": "Avskrivningar på leasade tillgångar",
+  "grupp": 78
+ },
+ {
+  "nummer": 7839,
+  "namn": "Avskrivningar på övriga maskiner och inventarier",
+  "grupp": 78
+ },
+ {
+  "nummer": 7840,
+  "namn": "Avskrivningar på förbättringsutgifter på annans fastighet",
+  "grupp": 78
+ },
+ {
+  "nummer": 7960,
+  "namn": "Valutakursförluster på fordringar och skulder av rörelsekaraktär",
+  "grupp": 79
+ },
+ {
+  "nummer": 7970,
+  "namn": "Förlust vid avyttring av immateriella och materiella anläggningstillgångar",
+  "grupp": 79
+ },
+ {
+  "nummer": 7972,
+  "namn": "Förlust vid avyttring av byggnader och mark",
+  "grupp": 79
+ },
+ {
+  "nummer": 7973,
+  "namn": "Förlust vid avyttring av maskiner och inventarier",
+  "grupp": 79
+ },
+ {
+  "nummer": 7990,
+  "namn": "Övriga rörelsekostnader",
+  "grupp": 79
+ },
+ {
+  "nummer": 8010,
+  "namn": "Utdelning på andelar i koncernföretag",
+  "grupp": 80
+ },
+ {
+  "nummer": 8070,
+  "namn": "Nedskrivningar av andelar i och långfristiga fordringar hos koncernföretag",
+  "grupp": 80
+ },
+ {
+  "nummer": 8080,
+  "namn": "Återföringar av nedskrivningar av andelar i och långfristiga fordringar hos koncernföretag",
+  "grupp": 80
+ },
+ {
+  "nummer": 8210,
+  "namn": "Utdelningar på andelar i andra företag",
+  "grupp": 82
+ },
+ {
+  "nummer": 8250,
+  "namn": "Ränteintäkter från långfristiga fordringar hos och värdepapper i andra företag",
+  "grupp": 82
+ },
+ {
+  "nummer": 8310,
+  "namn": "Ränteintäkter från omsättningstillgångar",
+  "grupp": 83
+ },
+ {
+  "nummer": 8311,
+  "namn": "Ränteintäkter från bank",
+  "grupp": 83
+ },
+ {
+  "nummer": 8314,
+  "namn": "Skattefria ränteintäkter",
+  "grupp": 83
+ },
+ {
+  "nummer": 8340,
+  "namn": "Utdelningar på kortfristiga placeringar",
+  "grupp": 83
+ },
+ {
+  "nummer": 8350,
+  "namn": "Resultat vid försäljning av kortfristiga placeringar",
+  "grupp": 83
+ },
+ {
+  "nummer": 8370,
+  "namn": "Nedskrivningar av kortfristiga placeringar",
+  "grupp": 83
+ },
+ {
+  "nummer": 8380,
+  "namn": "Återföringar av nedskrivningar av kortfristiga placeringar",
+  "grupp": 83
+ },
+ {
+  "nummer": 8390,
+  "namn": "Övriga finansiella intäkter",
+  "grupp": 83
+ },
+ {
+  "nummer": 8400,
+  "namn": "Räntekostnader",
+  "grupp": 84
+ },
+ {
+  "nummer": 8410,
+  "namn": "Räntekostnader för långfristiga skulder",
+  "grupp": 84
+ },
+ {
+  "nummer": 8413,
+  "namn": "Räntekostnader för checkräkningskredit",
+  "grupp": 84
+ },
+ {
+  "nummer": 8415,
+  "namn": "Räntekostnader för andra skulder till kreditinstitut",
+  "grupp": 84
+ },
+ {
+  "nummer": 8420,
+  "namn": "Räntekostnader för kortfristiga skulder",
+  "grupp": 84
+ },
+ {
+  "nummer": 8422,
+  "namn": "Dröjsmålsräntor för leverantörsskulder",
+  "grupp": 84
+ },
+ {
+  "nummer": 8423,
+  "namn": "Räntekostnader för skatter och avgifter",
+  "grupp": 84
+ },
+ {
+  "nummer": 8430,
+  "namn": "Valutakursdifferenser på skulder",
+  "grupp": 84
+ },
+ {
+  "nummer": 8490,
+  "namn": "Övriga skuldrelaterade poster",
+  "grupp": 84
+ },
+ {
+  "nummer": 8810,
+  "namn": "Förändring av periodiseringsfond",
+  "grupp": 88
+ },
+ {
+  "nummer": 8811,
+  "namn": "Avsättning till periodiseringsfond",
+  "grupp": 88
+ },
+ {
+  "nummer": 8819,
+  "namn": "Återföring från periodiseringsfond",
+  "grupp": 88
+ },
+ {
+  "nummer": 8850,
+  "namn": "Förändring av överavskrivningar",
+  "grupp": 88
+ },
+ {
+  "nummer": 8853,
+  "namn": "Förändring av överavskrivningar, maskiner och inventarier",
+  "grupp": 88
+ },
+ {
+  "nummer": 8890,
+  "namn": "Övriga bokslutsdispositioner",
+  "grupp": 88
+ },
+ {
+  "nummer": 8910,
+  "namn": "Skatt som belastar årets resultat",
+  "grupp": 89
+ },
+ {
+  "nummer": 8920,
+  "namn": "Skatt på grund av ändrad beskattning",
+  "grupp": 89
+ },
+ {
+  "nummer": 8930,
+  "namn": "Restituerad skatt",
+  "grupp": 89
+ },
+ {
+  "nummer": 8980,
+  "namn": "Övriga skatter",
+  "grupp": 89
+ },
+ {
+  "nummer": 8990,
+  "namn": "Resultat",
+  "grupp": 89
+ },
+ {
+  "nummer": 8999,
+  "namn": "Årets resultat",
+  "grupp": 89
+ }
+]

@@ -1,0 +1,14 @@
+fastapi==0.141.1
+# starlette pinnas explicit: fastapi tillåter >=0.46 och pip uppgraderar inte
+# en redan installerad transitiv version. CVE-2026-48710 (BadHost) gäller <1.0.1.
+starlette==1.6.0
+itsdangerous==2.2.0
+Jinja2==3.1.6
+openpyxl==3.1.5
+python-multipart==0.0.32
+SQLAlchemy==2.0.54
+uvicorn==0.53.0
+bcrypt==5.0.0
+# tvåfaktor: kryptering av TOTP-hemligheten (Fernet) och QR-kod som SVG
+cryptography==50.0.1
+segno==1.6.6

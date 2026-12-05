@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Glömt lösenordet · Saldoboken{% endblock %}
+{% block mainclass %}auth{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Glömt lösenordet</h1>
+  {% if skickat %}
+  <p style="margin-top:.5rem">Om adressen finns hos oss har vi skickat en länk dit. Den gäller i en timme.</p>
+  <p class="muted small">Syns inget brev inom några minuter? Kontrollera skräpposten och att adressen stämmer.</p>
+  <p><a href="/login">Tillbaka till inloggningen</a></p>
+  {% else %}
+  <p class="muted" style="margin-top:.5rem">Ange e-postadressen du loggar in med, så skickar vi en länk för att välja ett nytt lösenord.</p>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" action="/glomt-losenord" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label>E-post<input type="email" name="email" autocomplete="username" required autofocus></label>
+    <button type="submit" class="btn-primary">Skicka länk</button>
+  </form>
+  {% endif %}
+</div>
+<p class="alt"><a href="/login">Logga in</a></p>
+{% endblock %}

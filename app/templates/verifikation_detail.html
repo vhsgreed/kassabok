@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}Verifikation {{ v.nummer }}/{{ v.year }} · Saldoboken{% endblock %}
+{% block content %}
+<div class="sidhuvud">
+  <div>
+    <div class="brodsmula"><a href="/verifikationer">Verifikationer</a> /</div>
+    <h1>Verifikation {{ v.nummer }}/{{ v.year }}
+      {% if annulerar %}<span class="chip-status mot">Motverifikation</span>
+      {% elif mot %}<span class="chip-status annullerad">Annullerad</span>
+      {% else %}<span class="chip-status">Bokförd</span>{% endif %}
+    </h1>
+  </div>
+  <div class="atgarder">
+    {% if not mot and not annulerar %}
+    <form method="post" action="/verifikationer/{{ v.id }}/annullera"
+          hx-confirm="Annullera verifikation {{ v.nummer }}/{{ v.year }}? En motverifikation med spegelvända rader skapas. Det går inte att ångra.">
+      <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+      <button type="submit" class="btn btn-danger">Annullera</button>
+    </form>
+    {% endif %}
+    <a class="btn btn-primary" href="/verifikationer/ny">Ny verifikation</a>
+  </div>
+</div>
+
+{% if mot %}
+<p class="error">Annullerad av verifikation {{ mot.nummer }}/{{ mot.year }} ({{ mot.datum }}): <a href="/verifikationer/{{ mot.id }}">visa motverifikation</a>.</p>
+{% endif %}
+{% if annulerar %}
+<p class="info">Denna verifikation annullerar <a href="/verifikationer/{{ annulerar[0].id }}">verifikation {{ annulerar[0].nummer }}/{{ annulerar[0].year }}</a>.</p>
+{% endif %}
+
+<div class="card">
+  <div class="meta">
+    <div><span>Datum</span><b>{{ v.datum }}</b></div>
+    <div style="grid-column: span 2"><span>Text</span><b>{{ v.text }}</b></div>
+    <div><span>Registrerad</span><b>{{ v.created_at.strftime("%Y-%m-%d %H:%M") }} UTC</b></div>
+  </div>
+</div>
+
+<div class="tabell-kort" style="margin-top:1rem">
+  <div class="tabell-scroll">
+  <table>
+    <thead><tr><th>Konto</th><th>Namn</th><th class="num">Debet</th><th class="num">Kredit</th><th>Moms</th></tr></thead>
+    <tbody>
+    {% for r in v.rader %}
+    <tr>
+      <td class="nr">{{ r.konto_nummer }}</td>
+      <td>{{ r.konto.namn if r.konto else "" }}</td>
+      <td class="num">{% if r.debet_ore %}{{ r.debet_ore|se }}{% endif %}</td>
+      <td class="num">{% if r.kredit_ore %}{{ r.kredit_ore|se }}{% endif %}</td>
+      <td>{% if r.moms_sats is not none %}{{ r.moms_sats }}%{% endif %}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+    <tfoot><tr>
+      <td colspan="2">Summa</td>
+      <td class="num">{{ v.rader|map(attribute='debet_ore')|sum|se }}</td>
+      <td class="num">{{ v.rader|map(attribute='kredit_ore')|sum|se }}</td>
+      <td></td>
+    </tr></tfoot>
+  </table>
+  </div>
+</div>
+<div class="card" style="margin-top:1rem">
+  <h2>Underlag</h2>
+  <p class="muted small">Kvitto eller faktura som styrker bokföringen. Bokföringslagen kräver
+    underlag för varje verifikation, och att det sparas i sju år.</p>
+
+  {% if underlag_fel %}<p class="error">{{ underlag_fel }}</p>{% endif %}
+
+  {% if underlag %}
+  <ul class="underlagslista">
+    {% for u in underlag %}
+    <li>
+      {% if u.media_typ.startswith("image/") %}
+      <a href="/underlag/{{ u.id }}" class="underlag-tumnagel">
+        <img src="/underlag/{{ u.id }}" alt="{{ u.filnamn }}" loading="lazy">
+      </a>
+      {% else %}
+      <a href="/underlag/{{ u.id }}" class="underlag-tumnagel underlag-pdf" aria-hidden="true">PDF</a>
+      {% endif %}
+      <div class="underlag-text">
+        <a href="/underlag/{{ u.id }}">{{ u.filnamn }}</a>
+        <span class="muted small">{{ u.storlek|filstorlek }} ·
+          {{ u.uppladdad_at.strftime("%Y-%m-%d") }} ·
+          sha256 {{ u.sha256[:12] }}…</span>
+      </div>
+      {% if not underlag_last %}
+      <form method="post" action="/underlag/{{ u.id }}/ta-bort"
+            hx-confirm="Ta bort {{ u.filnamn }}?">
+        <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+        <button type="submit" class="btn btn-sm btn-danger">Ta bort</button>
+      </form>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted small c-varn">Inget underlag uppladdat.</p>
+  {% endif %}
+
+  {% if underlag_last %}
+  <p class="muted small">Året är låst — underlag kan varken läggas till eller tas bort.</p>
+  {% else %}
+  <form method="post" action="/verifikationer/{{ v.id }}/underlag"
+        enctype="multipart/form-data" class="underlag-form" hx-boost="false">
+    <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+    <input type="file" name="underlag_fil" accept=".pdf,.jpg,.jpeg,.png,.webp"
+           capture="environment" required>
+    <button type="submit" class="btn">Ladda upp</button>
+  </form>
+  <p class="muted small">PDF, JPEG, PNG eller WebP, max 10 MB. På mobilen kan du
+    fotografera kvittot direkt.</p>
+  {% endif %}
+</div>
+
+<p class="muted small" style="margin-top:1rem">Verifikationer är oföränderliga. Fel rättas genom annullering (motverifikation), enligt BFL 5 kap 9-10 §§.</p>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Översikt · Saldoboken{% endblock %}
+{% block content %}
+<div class="sidhuvud">
+  <div>
+    <h1>{{ org.name }}</h1>
+    <div class="under">{% if org.orgnr %}{{ org.orgnr }} · {% endif %}Momsperiod: {{ "månad" if org.moms_period == "manads" else "kvartal" }} · Räkenskapsår {{ ar }}</div>
+  </div>
+  <div class="atgarder">
+    <a class="btn" href="/rapporter">Rapporter</a>
+    <a class="btn btn-primary" href="/verifikationer/ny">Ny verifikation</a>
+  </div>
+</div>
+
+<div class="kpi-grid">
+  <a class="card kpi" href="/rapporter?vy=kassa&ar={{ ar }}">
+    <span class="etikett">Likvida medel (19xx)</span>
+    <span class="varde {{ 'neg' if likvida < 0 }}">{{ likvida|se }}<small>kr</small></span>
+    <span class="fot">Kassa och bank, alla år</span>
+  </a>
+  <a class="card kpi" href="/rapporter?vy=resultat&ar={{ ar }}">
+    <span class="etikett">Resultat {{ ar }}</span>
+    <span class="varde {{ 'neg' if res.resultat < 0 }}">{{ res.resultat|se }}<small>kr</small></span>
+    <span class="fot">Intäkter {{ res.summa_intakter|se }} · Kostnader {{ res.summa_kostnader|se }}</span>
+  </a>
+  <a class="card kpi" href="/rapporter?vy=moms&ar={{ ar }}&period={{ period.key }}">
+    <span class="etikett">Moms {{ period.namn }}</span>
+    <span class="varde">{{ moms.att_betala|abs|se }}<small>kr</small></span>
+    <span class="fot">{% if moms.att_betala > 0 %}att betala{% elif moms.att_betala < 0 %}att få tillbaka{% else %}inget att redovisa än{% endif %} · t.o.m. {{ period.till }}</span>
+  </a>
+  <a class="card kpi {{ 'markerad' if obokforda }}" href="/org/bankrader">
+    <span class="etikett">Obokförda bankrader</span>
+    <span class="varde">{{ obokforda }}</span>
+    <span class="fot">{% if obokforda %}väntar på kontering{% else %}allt är bokfört{% endif %}</span>
+  </a>
+</div>
+
+<div class="grid-2">
+  <section class="tabell-kort">
+    <div class="card-rubrik">
+      <h2>Senaste verifikationer</h2>
+      <a class="small" href="/verifikationer">Visa alla ({{ antal_ar }} i år)</a>
+    </div>
+    {% if senaste %}
+    <div class="tabell-scroll">
+    <table class="hover">
+      <thead><tr><th>Nr</th><th>Datum</th><th>Text</th><th class="num">Belopp</th></tr></thead>
+      <tbody>
+      {% for v, summa in senaste %}
+      <tr class="{{ 'annullerad' if v.annulled_by_id }}">
+        <td class="nr"><a href="/verifikationer/{{ v.id }}">{{ v.nummer }}<span class="muted">/{{ v.year }}</span></a></td>
+        <td class="datum">{{ v.datum }}</td>
+        <td class="text"><a href="/verifikationer/{{ v.id }}">{{ v.text }}</a></td>
+        <td class="num">{% if v.annulled_by_id and v.annulled_by_id < v.id %}<span class="chip-status mot">Motverifikation</span>{% elif v.annulled_by_id %}<span class="chip-status annullerad">Annullerad</span>{% else %}{{ summa|se }}{% endif %}</td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    {% else %}
+    <div class="tom">
+      Inga verifikationer än.<br>
+      <a class="btn btn-primary" href="/verifikationer/ny">Bokför din första verifikation</a>
+      <div class="small" style="margin-top:.75rem">Byter du från ett annat program? <a href="/org/import/sie4">Importera SIE4</a></div>
+    </div>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <div class="card-rubrik"><h2>Nyckeltal {{ ar }}</h2></div>
+    <table>
+      <tbody>
+        <tr><td>Kassalikviditet</td><td class="num">{{ nyckeltal.kassalikviditet|tal }}</td></tr>
+        <tr><td>Balanslikviditet</td><td class="num">{{ nyckeltal.balanslikviditet|tal }}</td></tr>
+        <tr><td>Soliditet</td><td class="num">{{ nyckeltal.soliditet|procent }}</td></tr>
+        <tr><td>Räntabilitet eget kapital</td><td class="num">{{ nyckeltal.rantabilitet_eget_kapital|procent }}</td></tr>
+        <tr><td>Rörelsekapital</td><td class="num">{{ nyckeltal.rorelsekapital|se }} kr</td></tr>
+      </tbody>
+    </table>
+    <p class="muted small" style="margin:.75rem 0 0">Beräknas på årets verifikationer. "–" betyder att underlag saknas (t.ex. inga kortfristiga skulder).</p>
+  </section>
+</div>
+{% endblock %}

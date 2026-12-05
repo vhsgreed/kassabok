@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}{{ konto.nummer }} {{ konto.namn }} · Saldoboken{% endblock %}
+{% block content %}
+<div class="sidhuvud">
+  <div>
+    <div class="brodsmula"><a href="/konton{{ '?ar=' ~ ar if ar }}">Kontoöversikt</a> /</div>
+    <h1>{{ konto.nummer }} {{ konto.namn }}</h1>
+    <div class="under">{{ h.rader|length }} {{ "bokning" if h.rader|length == 1 else "bokningar" }}{% if ar %} under {{ ar }}{% else %}, alla år{% endif %}</div>
+  </div>
+  <div class="atgarder">
+    <form class="filter" method="get" action="/konton/{{ konto.nummer }}">
+      <select name="ar" aria-label="År" data-autosubmit>
+        <option value="">Alla år</option>
+        {% for y in ar_med_data %}<option value="{{ y }}" {{ 'selected' if ar == y }}>{{ y }}</option>{% endfor %}
+      </select>
+      <noscript><button type="submit" class="btn">Visa</button></noscript>
+    </form>
+  </div>
+</div>
+
+<div class="kpi-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+  <div class="card kpi"><span class="etikett">Summa debet</span><span class="varde">{{ h.debet|se }}</span></div>
+  <div class="card kpi"><span class="etikett">Summa kredit</span><span class="varde">{{ h.kredit|se }}</span></div>
+  <div class="card kpi"><span class="etikett">Saldo</span><span class="varde">{{ h.saldo|dk }}</span></div>
+</div>
+
+<div class="tabell-kort">
+{% if h.rader or h.ib %}
+  <div class="tabell-scroll">
+  <table class="hover">
+    <thead><tr><th>Datum</th><th>Ver.</th><th>Text</th><th>Moms</th><th class="num">Debet</th><th class="num">Kredit</th><th class="num">Saldo</th></tr></thead>
+    <tbody>
+    {% if h.ib is not none %}
+    <tr class="delsumma"><td class="datum">{{ ar }}-01-01</td><td></td><td>Ingående balans (UB {{ ar - 1 }})</td><td></td><td></td><td></td><td class="num">{{ h.ib|dk }}</td></tr>
+    {% endif %}
+    {% for r in h.rader %}
+    <tr class="klickbar {{ 'annullerad' if r.annullerad }}" data-href="/verifikationer/{{ r.ver.id }}">
+      <td class="datum">{{ r.ver.datum }}</td>
+      <td class="nr"><a href="/verifikationer/{{ r.ver.id }}">{{ r.ver.nummer }}<span class="muted">/{{ r.ver.year }}</span></a></td>
+      <td class="text" title="{{ r.ver.text }}">{{ r.ver.text }}</td>
+      <td class="muted">{% if r.moms_sats is not none %}{{ r.moms_sats }}%{% endif %}</td>
+      <td class="num">{% if r.debet %}{{ r.debet|se }}{% endif %}</td>
+      <td class="num">{% if r.kredit %}{{ r.kredit|se }}{% endif %}</td>
+      <td class="num">{{ r.saldo|dk }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+    <tfoot><tr><td colspan="4">Summa</td><td class="num">{{ h.debet|se }}</td><td class="num">{{ h.kredit|se }}</td><td class="num">{{ h.saldo|dk }}</td></tr></tfoot>
+  </table>
+  </div>
+{% else %}
+  <div class="tom">Inga bokningar på kontot{% if ar %} under {{ ar }}{% endif %}.</div>
+{% endif %}
+</div>
+{% endblock %}

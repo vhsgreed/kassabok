@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Inbjudan · Saldoboken{% endblock %}
+{% block mainclass %}auth{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Inbjudan till {{ inb.organization.name }}</h1>
+  <p class="muted" style="margin-top:.5rem">{{ inb.skapad_av.email }} har bjudit in <b>{{ inb.email }}</b> med rollen {{ roller[inb.roll]|lower }}.</p>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+  {% if inloggad %}
+    {% if inloggad.email == inb.email %}
+    <form method="post" action="/inbjudan/{{ token }}" class="stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button type="submit" class="btn-primary">Gå med i {{ inb.organization.name }}</button>
+    </form>
+    {% else %}
+    <p>Du är inloggad som <b>{{ inloggad.email }}</b>, men inbjudan gäller {{ inb.email }}. Logga ut och logga in med rätt adress.</p>
+    {% endif %}
+  {% elif konto_finns %}
+    <p>Det finns redan ett konto för {{ inb.email }}. <a href="/login">Logga in</a> och öppna sedan länken i brevet igen.</p>
+  {% else %}
+    <p>Skapa ett lösenord för att gå med.</p>
+    <form method="post" action="/inbjudan/{{ token }}" class="stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="email" name="username" value="{{ inb.email }}" autocomplete="username" hidden>
+      <label>Ditt namn (valfritt)<input name="namn" maxlength="200" autocomplete="name"></label>
+      <label>Lösenord<input type="password" name="losenord" autocomplete="new-password" minlength="8" required>
+        <span class="hjalp">Minst 8 tecken.</span></label>
+      <label>Upprepa lösenord<input type="password" name="losenord_igen" autocomplete="new-password" minlength="8" required></label>
+      <button type="submit" class="btn-primary">Skapa konto och gå med</button>
+    </form>
+    <p class="muted small" style="margin-top:.75rem">Genom att skapa ett konto godkänner du <a href="/villkor">villkoren</a> och <a href="/integritetspolicy">integritetspolicyn</a>.</p>
+  {% endif %}
+</div>
+{% endblock %}

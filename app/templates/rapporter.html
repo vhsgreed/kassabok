@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% block title %}Rapporter {{ ar }} · Saldoboken{% endblock %}
+{% macro flik(key, namn) %}<a href="/rapporter?vy={{ key }}&ar={{ ar }}" class="{{ 'active' if vy == key }}" role="tab" aria-selected="{{ 'true' if vy == key else 'false' }}">{{ namn }}</a>{% endmacro %}
+{% block content %}
+<div class="sidhuvud">
+  <div>
+    <h1>Rapporter</h1>
+    <div class="under">{{ org.name }} · räkenskapsår {{ ar }}</div>
+  </div>
+  <div class="atgarder">
+    <form class="filter" method="get" action="/rapporter">
+      <input type="hidden" name="vy" value="{{ vy }}">
+      <label class="muted small" for="ar-val" style="font-weight:500">År</label>
+      <select id="ar-val" name="ar" data-autosubmit>
+        {% for y in ar_med_data %}<option value="{{ y }}" {{ 'selected' if y == ar }}>{{ y }}</option>{% endfor %}
+      </select>
+      <noscript><button type="submit" class="btn">Visa</button></noscript>
+    </form>
+    <a class="btn" href="/org/export/sie4?year={{ ar }}" hx-boost="false" download>SIE4 {{ ar }}</a>
+  </div>
+</div>
+
+<nav class="flikar" role="tablist" aria-label="Rapporttyp">
+  {{ flik("resultat", "Resultaträkning") }}
+  {{ flik("balans", "Balansräkning") }}
+  {{ flik("moms", "Moms") }}
+  {{ flik("kassa", "Kassa och bank") }}
+  <a href="/konton{{ '?ar=' ~ ar if ar }}">Kontoöversikt →</a>
+</nav>
+
+{% if vy == "resultat" %}
+<section class="tabell-kort rapport kontorapport">
+  <table>
+    <thead><tr><th>Konto</th><th>Namn</th><th class="num">Belopp</th></tr></thead>
+    <tbody>
+      <tr class="grupp"><td colspan="3">Intäkter</td></tr>
+      {% for kn, namn, belopp in res.intakter %}
+      <tr><td>{{ kn }}</td><td>{{ namn }}</td><td class="num">{{ belopp|se }}</td></tr>
+      {% else %}<tr><td></td><td class="muted">Inga intäkter bokförda</td><td></td></tr>{% endfor %}
+      <tr class="delsumma"><td></td><td>Summa intäkter</td><td class="num">{{ res.summa_intakter|se }}</td></tr>
+      <tr class="grupp"><td colspan="3">Kostnader</td></tr>
+      {% for kn, namn, belopp in res.kostnader %}
+      <tr><td>{{ kn }}</td><td>{{ namn }}</td><td class="num">{{ belopp|se }}</td></tr>
+      {% else %}<tr><td></td><td class="muted">Inga kostnader bokförda</td><td></td></tr>{% endfor %}
+      <tr class="delsumma"><td></td><td>Summa kostnader</td><td class="num">{{ res.summa_kostnader|se }}</td></tr>
+      <tr class="total"><td></td><td>Resultat</td><td class="num">{{ res.resultat|se }}</td></tr>
+    </tbody>
+  </table>
+</section>
+<p class="muted small" style="margin-top:.75rem">Klass 8 (finansiella poster, skatt) räknas med tecken bland intäkterna: en kostnad där visas som negativt belopp.</p>
+
+{% elif vy == "balans" %}
+{% macro gruppblock(g) %}
+  <tr class="grupp"><td colspan="5">{{ g.rubrik }}</td></tr>
+  {% for r in g.rader %}
+  <tr><td class="nr"><a href="/konton/{{ r.konto }}?ar={{ ar }}">{{ r.konto }}</a></td><td>{{ r.namn }}</td>
+    <td class="num muted">{{ r.ib|se }}</td><td class="num muted">{{ r.forandring|se }}</td>
+    <td class="num {{ 'neg' if r.ub < 0 }}">{{ r.ub|se }}</td></tr>
+  {% endfor %}
+  <tr class="delsumma"><td></td><td>Summa {{ g.rubrik|lower }}</td><td class="num muted">{{ g.ib|se }}</td><td></td><td class="num">{{ g.ub|se }}</td></tr>
+{% endmacro %}
+<section class="tabell-kort rapport">
+  <div class="card-rubrik"><h2>Balansräkning per {{ ar }}-12-31</h2><span class="muted small">IB = ingående balans 1/1, förs över från föregående år</span></div>
+  <div class="tabell-scroll">
+  <table class="balanstabell">
+    <thead><tr><th>Konto</th><th></th><th class="num">IB</th><th class="num">Förändring</th><th class="num">UB</th></tr></thead>
+    <tbody>
+      {% for g in bal.tillgangar %}{{ gruppblock(g) }}{% else %}<tr><td colspan="5" class="muted">Inga tillgångar</td></tr>{% endfor %}
+      <tr class="total"><td></td><td>Summa tillgångar</td><td class="num">{{ bal.ib_tillgangar|se }}</td><td></td><td class="num">{{ bal.summa_tillgangar|se }}</td></tr>
+      {% for g in bal.skulder %}{{ gruppblock(g) }}{% endfor %}
+      {% if bal.ej_bokfort_tidigare %}
+      <tr class="varning"><td></td><td>Tidigare års resultat, ej bokfört <a class="small" href="/bokslut">gör bokslut →</a></td><td class="num">{{ bal.ej_bokfort_tidigare|se }}</td><td></td><td class="num">{{ bal.ej_bokfort_tidigare|se }}</td></tr>
+      {% endif %}
+      {% if bal.ej_bokfort_arets %}
+      <tr><td></td><td>Årets resultat (ännu ej bokfört mot eget kapital)</td><td></td><td></td><td class="num">{{ bal.ej_bokfort_arets|se }}</td></tr>
+      {% endif %}
+      <tr class="total"><td></td><td>Summa eget kapital och skulder</td><td class="num">{{ bal.ib_ek_skulder|se }}</td><td></td><td class="num">{{ bal.summa_ek_skulder|se }}</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+<div class="kontroll">
+  {% if bal.balanserar %}
+  <span class="chip-status">Balanserar</span> Tillgångar = eget kapital och skulder.
+  {% else %}
+  <span class="chip-status" style="background:var(--danger-bg);color:var(--danger)">Differens {{ (bal.summa_tillgangar - bal.summa_ek_skulder)|se }}</span>
+  Kontrollera konton utanför klass 1–8.
+  {% endif %}
+  {% if bal.ej_bokfort_tidigare %}<span class="muted">· Tidigare år saknar bokslut.</span>{% endif %}
+</div>
+
+{% elif vy == "moms" %}
+<div class="filter" style="margin-bottom:1rem">
+  <a class="btn btn-sm {{ 'btn-primary' if not vald_period }}" href="/rapporter?vy=moms&ar={{ ar }}">Hela {{ ar }}</a>
+  {% for p in perioder %}
+  <a class="btn btn-sm {{ 'btn-primary' if vald_period and vald_period.key == p.key }}" href="/rapporter?vy=moms&ar={{ ar }}&period={{ p.key }}">{{ p.namn }}</a>
+  {% endfor %}
+</div>
+<section class="tabell-kort rapport">
+  <div class="card-rubrik"><h2>Momsrapport {{ vald_period.namn if vald_period else moms.ar }}</h2>
+    <span class="muted small">{% if vald_period %}{{ vald_period.fran }} – {{ vald_period.till }}{% endif %}</span></div>
+  <table>
+    <thead><tr><th></th><th>Sats</th><th class="num">Belopp</th></tr></thead>
+    <tbody>
+    {% for sats, belopp in moms.utgaende %}
+    <tr><td>Utgående moms</td><td>{{ sats }}%</td><td class="num">{{ belopp|se }}</td></tr>
+    {% endfor %}
+    <tr class="delsumma"><td colspan="2">Summa utgående moms</td><td class="num">{{ moms.summa_utgaende|se }}</td></tr>
+    {% for sats, belopp in moms.ingaende %}
+    <tr><td>Ingående moms</td><td>{{ sats }}%</td><td class="num">{{ belopp|se }}</td></tr>
+    {% endfor %}
+    <tr class="delsumma"><td colspan="2">Summa ingående moms</td><td class="num">{{ moms.summa_ingaende|se }}</td></tr>
+    <tr class="total"><td colspan="2">
+      {% if moms.att_betala > 0 %}Moms att betala{% elif moms.att_betala < 0 %}Moms att återfå{% else %}Moms (kvittad){% endif %}
+    </td><td class="num">{{ moms.att_betala|abs|se }}</td></tr>
+    </tbody>
+  </table>
+</section>
+<p class="muted small" style="margin-top:.75rem">Momsperiod enligt <a href="/organisations">inställningarna</a> ({{ "månad" if org.moms_period == "manads" else "kvartal" }}). Underlaget läser BAS 2610–2649 (och äldre bokningar på 1650 Momsfordran).</p>
+
+{% elif vy == "kassa" %}
+<section class="tabell-kort">
+  <div class="card-rubrik"><h2>Kassa och bank {{ ar }}</h2><span class="muted small">Konton 1910, 1930, 1940</span></div>
+  {% if kassa or kassa_ib %}
+  <div class="tabell-scroll">
+  <table class="hover">
+    <thead><tr><th>Nr</th><th>Datum</th><th>Text</th><th>Konto</th><th class="num">In</th><th class="num">Ut</th><th class="num">Saldo</th></tr></thead>
+    <tbody>
+    <tr class="delsumma"><td></td><td class="datum">{{ ar }}-01-01</td><td>Ingående balans</td><td></td><td></td><td></td><td class="num">{{ kassa_ib|se }}</td></tr>
+    {% for r in kassa %}
+    <tr><td class="nr"><a href="/verifikationer/{{ r.ver.id }}">{{ r.ver.nummer }}<span class="muted">/{{ r.ver.year }}</span></a></td>
+      <td class="datum">{{ r.ver.datum }}</td><td class="text" title="{{ r.ver.text }}">{{ r.ver.text }}</td>
+      <td>{{ r.konto_nummer }}</td><td class="num">{% if r.in %}{{ r.in|se }}{% endif %}</td>
+      <td class="num">{% if r.ut %}{{ r.ut|se }}{% endif %}</td><td class="num {{ 'neg' if r.saldo < 0 }}">{{ r.saldo|se }}</td></tr>
+    {% endfor %}
+    </tbody>
+    <tfoot><tr><td colspan="6">Slutsaldo kassa/bank</td><td class="num">{{ kassa_saldo|se }}</td></tr></tfoot>
+  </table>
+  </div>
+  {% else %}
+  <div class="tom">Inga kassa- eller bankrörelser {{ ar }}.</div>
+  {% endif %}
+</section>
+
+{% endif %}
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}SIE4-import · Saldoboken{% endblock %}
+{% block mainclass %}smal{% endblock %}
+{% block content %}
+<div class="sidhuvud"><div>
+  <div class="brodsmula"><a href="/org/import">Import &amp; export</a> /</div>
+  <h1>Importera SIE4</h1></div></div>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% if summary %}
+<p class="ok">Klart: {{ summary.importerade }} verifikationer importerade, {{ summary.ib_skapat }} ingående balans(er), {{ summary.konton_skapade }} nya konto(n).
+  <a href="/verifikationer">Visa verifikationer</a></p>
+{% if summary.warnings %}
+<div class="info"><b>Att kontrollera:</b><ul style="margin:.4rem 0 0">{% for w in summary.warnings %}<li>{{ w }}</li>{% endfor %}</ul></div>
+{% endif %}
+{% else %}
+<section class="card">
+  <p>Ladda upp en SIE4-fil (.se, .si eller .txt) från ditt tidigare bokföringsprogram. Allt valideras innan något sparas: varje verifikation måste balansera, spärrade år vägras och okända konton skapas som egna konton.</p>
+  <form method="post" action="/org/import/sie4" enctype="multipart/form-data" hx-boost="false" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+    <label>SIE4-fil<input type="file" name="sie_file" accept=".se,.si,.txt,.sie" required></label>
+    <div><button type="submit" class="btn-primary">Importera</button></div>
+  </form>
+</section>
+{% endif %}
+{% endblock %}

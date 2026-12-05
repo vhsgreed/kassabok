@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Bankimport · Saldoboken{% endblock %}
+{% block mainclass %}smal{% endblock %}
+{% block content %}
+<div class="sidhuvud"><div>
+  <div class="brodsmula"><a href="/org/import">Import &amp; export</a> /</div>
+  <h1>Importera bankrader</h1></div></div>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% if summary %}
+<p class="ok">{{ summary.importerade }} nya rader sparade, {{ summary.dubbletter }} dubbletter hoppade över (av {{ summary.total }}).
+  <a href="/org/bankrader">Bokför raderna</a></p>
+{% endif %}
+<section class="card">
+  <p>Stödda format just nu:</p>
+  <ul>
+    <li><b>Handelsbanken</b>: reskontra-export (.xlsx)</li>
+    <li><b>ICA Banken</b>: kontohändelser (.csv)</li>
+  </ul>
+  <form method="post" action="/org/import/bank" enctype="multipart/form-data" hx-boost="false" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+    <label>Bankfil<input type="file" name="bank_file" accept=".xlsx,.csv" required></label>
+    <div><button type="submit" class="btn-primary">Importera</button></div>
+  </form>
+  <p class="hjalp" style="margin-top:1rem">Raderna blir aldrig verifikationer automatiskt. Att ladda upp samma fil igen är ofarligt: dubbletter hoppas över.</p>
+</section>
+{% endblock %}

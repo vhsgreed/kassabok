@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Ny verifikation · Saldoboken{% endblock %}
+{% block content %}
+<div class="sidhuvud">
+  <div>
+    <div class="brodsmula"><a href="/verifikationer">Verifikationer</a> /</div>
+    <h1>Ny verifikation</h1>
+  </div>
+  <div class="atgarder muted small dolj-mobil">
+    <span><span class="kbd">Enter</span> nästa fält</span>
+    <span><span class="kbd">=</span> i belopp: fyll differensen</span>
+    <span><span class="kbd">Ctrl</span>+<span class="kbd">Enter</span> bokför</span>
+  </div>
+</div>
+
+{% if senast %}
+<div class="toast ok" role="status" id="v{{ senast.id }}">
+  Verifikation <a href="/verifikationer/{{ senast.id }}"><b>{{ senast.nummer }}/{{ senast.year }}</b></a> bokförd: {{ senast.text }}.
+</div>
+{% endif %}
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% if bankrad %}
+<div class="info">Bokför bankrad från {{ bankrad.trans_datum }}: <b>{{ bankrad.text }}</b>, {{ bankrad.amount_ore|se }} kr. Fyll i motkontot på rad 2.</div>
+{% endif %}
+
+<form method="post" action="/verifikationer/ny" id="verform" autocomplete="off">
+  <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+  {% if bankrad %}<input type="hidden" name="bankrad_id" value="{{ bankrad.id }}">{% endif %}
+
+  <div class="card">
+    <div class="ver-huvud">
+      <label>Datum<input type="date" name="datum" value="{{ datum }}" required></label>
+      <label>Beskrivning<input name="text" id="beskrivning" value="{{ text }}" required maxlength="500"
+             placeholder="Vad hände? T.ex. Telia faktura 2026-09" {{ 'autofocus' if not text }}></label>
+    </div>
+    <div class="forslag" id="forslag" aria-live="polite"></div>
+
+    <details class="mall" id="mall">
+      <summary>Snabbmall: räkna fram raderna från ett belopp</summary>
+      <div class="mall-grid">
+        <label>Typ
+          <select id="m_typ">
+            <option value="kostnad">Kostnad / inköp</option>
+            <option value="intakt">Intäkt / försäljning</option>
+          </select>
+        </label>
+        <label>Belopp (kr)<input id="m_belopp" inputmode="decimal" placeholder="1 250,00"></label>
+        <label>Beloppet är
+          <select id="m_inkl"><option value="inkl">inkl. moms</option><option value="exkl">exkl. moms</option></select>
+        </label>
+        <label>Moms
+          <select id="m_sats"><option value="25">25 %</option><option value="12">12 %</option><option value="6">6 %</option><option value="0">Ingen</option></select>
+        </label>
+        <label>Konto<input id="m_konto" list="kontolista" inputmode="numeric" placeholder="t.ex. 6212"></label>
+        <label>Betalt via
+          <select id="m_mot">
+            <option value="1930">1930 Bank</option>
+            <option value="1910">1910 Kassa</option>
+            <option value="2440">2440 Leverantörsskuld</option>
+            <option value="1510">1510 Kundfordran</option>
+            <option value="2018">2018 Egen insättning (privat utlägg)</option>
+          </select>
+        </label>
+        <button type="button" class="btn" id="m_fyll">Fyll i rader</button>
+      </div>
+      <div class="mall-forhands muted" id="m_forhands"></div>
+    </details>
+  </div>
+
+  <div class="tabell-kort" style="margin-top:1rem">
+    <div class="tabell-scroll">
+    <table class="rader">
+      <thead><tr>
+        <th class="c-konto">Konto</th><th class="c-belopp num">Debet</th><th class="c-belopp num">Kredit</th>
+        <th class="c-moms">Moms</th><th class="c-inkl" title="Beloppet är inklusive moms">Inkl.</th><th class="c-x"></th>
+      </tr></thead>
+      <tbody id="rader">
+        {% set rader_vis = rader if rader else [{}, {}] %}
+        {% for rad in rader_vis %}{% with index = loop.index0 %}{% include "partials/rad.html" %}{% endwith %}{% endfor %}
+      </tbody>
+    </table>
+    </div>
+    <div class="rader-fot">
+      <button type="button" class="btn btn-sm" id="addrad">+ Rad</button>
+      <span class="muted small">Kryssa <b>Inkl.</b> och välj momssats så delas raden i netto + momsrad (2641 ingående, 2611/2621/2631 utgående).</span>
+    </div>
+  </div>
+
+  <div class="balansrad">
+    <div class="balans-summor">
+      <span>Debet <b id="sum_debet">0,00</b></span>
+      <span>Kredit <b id="sum_kredit">0,00</b></span>
+      <span class="balans-status tom-s" id="balans_status">Fyll i rader</span>
+    </div>
+    <button type="submit" class="btn-primary" id="spara" disabled>Bokför</button>
+  </div>
+</form>
+
+<template id="rad-mall">{% with index = "__i__", rad = {} %}{% include "partials/rad.html" %}{% endwith %}</template>
+<datalist id="kontolista">
+  {% for k in konton %}<option value="{{ k.nummer }}">{{ k.namn }}</option>{% endfor %}
+</datalist>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Nytt lösenord · Saldoboken{% endblock %}
+{% block mainclass %}auth{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Välj nytt lösenord</h1>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" action="/aterstall/{{ token }}" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label>Nytt lösenord<input type="password" name="nytt" autocomplete="new-password" minlength="8" required autofocus>
+      <span class="hjalp">Minst 8 tecken. En lång mening är både säkrare och lättare att komma ihåg.</span></label>
+    <label>Upprepa<input type="password" name="nytt_igen" autocomplete="new-password" minlength="8" required></label>
+    <button type="submit" class="btn-primary">Spara lösenord</button>
+  </form>
+  <p class="muted small" style="margin-top:.75rem">Alla inloggningar på andra enheter loggas ut när du sparar.</p>
+</div>
+{% endblock %}

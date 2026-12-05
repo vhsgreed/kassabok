@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Import och export · Saldoboken{% endblock %}
+{% block content %}
+<div class="sidhuvud"><div><h1>Import &amp; export</h1><div class="under">Dina uppgifter är dina: all export är fri och utan lås.</div></div></div>
+<div class="grid-2 lika">
+  <section class="card">
+    <h2>Importera</h2>
+    <div class="stack">
+      <div><a class="btn" href="/org/import/sie4">SIE4-fil</a>
+        <p class="hjalp">Flytta bokföringen från Fortnox, Visma, Bokio m.fl.</p></div>
+      <div><a class="btn" href="/org/import/bank">Bankfil</a>
+        <p class="hjalp">Handelsbanken (.xlsx) och ICA Banken (.csv). Raderna konteras under <a href="/org/bankrader">Bankrader</a>.</p></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Exportera</h2>
+    <form method="get" action="/org/export/sie4" hx-boost="false" class="stack" id="exportform">
+      <label>Period
+        <select name="year">
+          <option value="">Hela historiken</option>
+          {% for y in ar_med_data %}<option value="{{ y }}">{{ y }}</option>{% endfor %}
+        </select>
+      </label>
+      <div class="filter">
+        <button type="submit" class="btn-primary" formaction="/org/export/sie4">SIE4</button>
+        <button type="submit" class="btn" formaction="/org/export/csv">CSV (zip)</button>
+        <button type="submit" class="btn" formaction="/org/export/json">JSON</button>
+      </div>
+      <p class="hjalp">SIE4 för revisor, deklarationsprogram och byte av bokföringsprogram. CSV för Excel. JSON för integrationer.</p>
+    </form>
+  </section>
+</div>
+{% endblock %}

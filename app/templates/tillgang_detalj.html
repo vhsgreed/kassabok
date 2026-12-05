@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ tg.namn }} · Saldoboken{% endblock %}
+{% block content %}
+<div class="sidhuvud">
+  <div>
+    <div class="brodsmula"><a href="/tillgangar">Anläggningstillgångar</a> /</div>
+    <h1>{{ tg.namn }}</h1>
+    <div class="under">Anskaffad {{ tg.anskaffad }} · {{ tg.livstid_manader // 12 }} års linjär avskrivning{% if tg.proportionell %}, första året från inköpsmånaden{% else %}, helår även inköpsåret{% endif %}</div>
+  </div>
+</div>
+<div class="kpi-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+  <div class="card kpi"><span class="etikett">Anskaffningsvärde</span><span class="varde">{{ tg.anskaffningsvarde_ore|se }}</span></div>
+  <div class="card kpi"><span class="etikett">Ackumulerat avskrivet</span><span class="varde">{{ tg.avskrivet_ore|se }}</span><span class="fot">bokfört t.o.m. {{ tg.avskrivet_tom_ar or "–" }}</span></div>
+  <div class="card kpi"><span class="etikett">Bokfört värde</span><span class="varde">{{ (tg.anskaffningsvarde_ore - tg.avskrivet_ore)|se }}</span></div>
+</div>
+<div class="card" style="margin-bottom:1rem">
+  <div class="meta" style="margin:0">
+    <div><span>Tillgångskonto</span><b>{{ tg.konto_nummer }} {{ kontonamn.get(tg.konto_nummer, "") }}</b></div>
+    <div><span>Ackumulerade avskrivningar</span><b>{{ tg.ack_konto_nummer }} {{ kontonamn.get(tg.ack_konto_nummer, "") }}</b></div>
+    <div><span>Avskrivningskostnad</span><b>{{ tg.avskrivningskonto_nummer }} {{ kontonamn.get(tg.avskrivningskonto_nummer, "") }}</b></div>
+  </div>
+</div>
+<section class="tabell-kort rapport">
+  <div class="card-rubrik"><h2>Avskrivningsplan</h2></div>
+  <table>
+    <thead><tr><th>År</th><th class="num">Avskrivning</th><th class="num">Ackumulerat</th><th class="num">Bokfört värde 31/12</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for p in plan %}
+    <tr><td>{{ p.ar }}</td><td class="num">{{ p.belopp|se }}</td><td class="num">{{ p.ack|se }}</td><td class="num">{{ p.restvarde|se }}</td>
+      <td>{% if tg.avskrivet_tom_ar and p.ar <= tg.avskrivet_tom_ar %}<span class="chip-status">Bokförd</span>
+          {% else %}<a class="small" href="/tillgangar?ar={{ p.ar }}">Planerad</a>{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Bankrader · Saldoboken{% endblock %}
+{% block content %}
+<div class="sidhuvud">
+  <div>
+    <h1>Obokförda bankrader</h1>
+    <div class="under">Transaktioner från banken som väntar på kontering. De blir verifikationer först när du bokför dem.</div>
+  </div>
+  <div class="atgarder"><a class="btn" href="/org/import/bank">Importera bankfil</a></div>
+</div>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<div class="tabell-kort">
+{% if rader %}
+  <div class="tabell-scroll">
+  <table class="hover">
+    <thead><tr><th>Datum</th><th>Konto</th><th>Text</th><th class="num">Belopp</th><th class="num dolj-mobil">Saldo</th><th></th></tr></thead>
+    <tbody>
+    {% for r in rader %}
+    <tr>
+      <td class="datum">{{ r.trans_datum }}</td>
+      <td class="muted">{{ r.kontonamn }}</td>
+      <td class="text" title="{{ r.text }}">{{ r.text }}</td>
+      <td class="num {{ 'neg' if r.amount_ore < 0 }}">{{ r.amount_ore|se }}</td>
+      <td class="num muted dolj-mobil">{% if r.balance_ore is not none %}{{ r.balance_ore|se }}{% endif %}</td>
+      <td class="num" style="white-space:nowrap">
+        {% for f in matchningar.get(r.id, []) %}
+        <form method="post" action="/org/bankrader/{{ r.id }}/matcha/{{ f.id }}" style="display:inline"
+              hx-confirm="Bokför som {{ 'inbetalning' if f.typ == 'kund' else 'betalning' }} av faktura {{ f.fakturanummer }} ({{ f.motpart.namn }})?">
+          <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+          <button type="submit" class="btn btn-sm btn-primary" title="Matchar öppen faktura">Faktura {{ f.fakturanummer }} · {{ f.motpart.namn }}</button>
+        </form>
+        {% endfor %}
+        <a class="btn btn-sm {{ '' if matchningar.get(r.id) else 'btn-primary' }}" href="/verifikationer/ny?bankrad={{ r.id }}">{{ "Annat" if matchningar.get(r.id) else "Bokför" }}</a>
+        <form method="post" action="/org/bankrader/{{ r.id }}/radera" style="display:inline"
+              hx-confirm="Ta bort bankraden {{ r.trans_datum }} {{ r.text }}? Den bokförs inte.">
+          <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+          <button type="submit" class="btn btn-sm">Ta bort</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+{% else %}
+  <div class="tom">Inga obokförda bankrader.<br><a class="btn" href="/org/import/bank">Importera från banken</a></div>
+{% endif %}
+</div>
+{% endblock %}

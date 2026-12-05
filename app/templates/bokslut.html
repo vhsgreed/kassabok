@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% block title %}Bokslut {{ ar }} · Saldoboken{% endblock %}
+{% macro check(ok, niva="") %}
+<li class="check-rad {{ 'c-ok' if ok else ('c-' ~ (niva or 'varn')) }}">
+  <span class="ikon" aria-hidden="true">{% if ok %}✓{% elif niva == 'info' %}i{% else %}!{% endif %}</span>
+  <span>{{ caller() }}</span>
+</li>
+{% endmacro %}
+{% block content %}
+<div class="sidhuvud">
+  <div>
+    <h1>Bokslut {{ ar }}
+      {% if s.sparrat %}<span class="chip-status annullerad">Låst</span>{% else %}<span class="chip-status mot">Öppet</span>{% endif %}
+    </h1>
+    <div class="under">Stäng räkenskapsåret: kontrollera, bokför årets resultat mot eget kapital och lås året. Balanserna förs automatiskt vidare som ingående balans {{ ar + 1 }}.</div>
+  </div>
+</div>
+
+<nav class="flikar" aria-label="Räkenskapsår">
+  {% for y in alla_ar %}
+  <a href="/bokslut?ar={{ y }}" class="{{ 'active' if y == ar }}">{{ y }}{% if y in sparrade %} <span class="muted small">(låst)</span>{% endif %}</a>
+  {% endfor %}
+</nav>
+
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+{% if s.antal_verifikationer == 0 and not bal.grupper %}
+<div class="card tom">Inga verifikationer eller balanser {{ ar }}. Välj ett annat år ovan.</div>
+{% else %}
+
+<div class="steg">
+  <section class="card steg-kort">
+    <div class="steg-nr">1</div>
+    <div class="steg-innehall">
+      <h2>Kontroller</h2>
+      <ul class="checklista">
+        {% call check(true) %}{{ s.antal_verifikationer }} verifikationer bokförda {{ ar }}.{% endcall %}
+        {% call check(s.obokforda_bank == 0) %}
+          {% if s.obokforda_bank %}{{ s.obokforda_bank }} obokförda bankrader från {{ ar }}. <a href="/org/bankrader">Bokför dem</a> innan bokslutet.
+          {% else %}Inga obokförda bankrader från {{ ar }}.{% endif %}
+        {% endcall %}
+        {% call check(not s.tidigare_ej_bokfort) %}
+          {% if s.tidigare_ej_bokfort %}Tidigare år saknar bokslut:
+            {% for y, b in s.tidigare_ej_bokfort %}<a href="/bokslut?ar={{ y }}">{{ y }}</a> ({{ b|se }} kr){{ ", " if not loop.last }}{% endfor %}.
+            Gör dem först, annars stämmer inte eget kapital.
+          {% else %}Tidigare års resultat är bokförda.{% endif %}
+        {% endcall %}
+        {% call check(s.ej_aterforda_tidigare == 0, "" if s.ej_aterforda_tidigare else "info") %}
+          {% if s.ej_aterforda_tidigare %}{{ s.ej_aterforda_tidigare }} periodiseringar från tidigare år är inte återförda. <a href="/periodiseringar">Återför dem</a>.
+          {% else %}{{ s.periodiseringar }} periodiseringar bokförda {{ ar }}. Har du förutbetalda eller upplupna kostnader/intäkter per 31/12? <a href="/periodiseringar">Lägg till periodisering</a>{% endif %}
+        {% endcall %}
+        {% for t, rs in s.reskontra.items() %}
+        {% call check(rs.differens == 0, "" if rs.differens else "info") %}
+          {{ "Kundreskontra" if t == "kund" else "Leverantörsreskontra" }} per 31/12: {{ rs.oppet|se }} kr obetalt
+          {% if rs.differens %}, men konto {{ rs.konto }} visar {{ rs.kontosaldo|se }} kr (differens {{ rs.differens|se }}).{% else %}, stämmer med konto {{ rs.konto }}.{% endif %}
+          <a href="/reskontra/{{ t }}">Visa</a>
+        {% endcall %}
+        {% endfor %}
+        {% call check(bal.balanserar) %}
+          {% if bal.balanserar %}Balansräkningen går ihop ({{ bal.summa_tillgangar|se }} kr).
+          {% else %}Balansräkningen går inte ihop. <a href="/rapporter?vy=balans&ar={{ ar }}">Visa balansräkningen</a>{% endif %}
+        {% endcall %}
+        {% if s.har_tillgangar %}
+        {% call check(not s.avskrivningar.rader and not s.avskrivningar.saknas) %}
+          {% if s.avskrivningar.saknas %}Avskrivningar för tidigare år saknas. <a href="/tillgangar?ar={{ ar - 1 }}">Bokför dem</a>.
+          {% elif s.avskrivningar.rader %}Årets avskrivningar ({{ s.avskrivningar.summa|se }} kr) är inte bokförda. <a href="/tillgangar?ar={{ ar }}">Bokför avskrivningar</a>.
+          {% else %}Årets avskrivningar är bokförda.{% endif %}
+        {% endcall %}
+        {% endif %}
+        {% call check(not s.moms_ej_redovisad, "" if s.moms_ej_redovisad else "info") %}
+          {% if s.moms_ej_redovisad %}Moms för {{ ar }} är inte redovisad för alla perioder. <a href="/moms?ar={{ ar }}">Redovisa momsen</a>.
+          {% else %}Momsen för {{ ar }} är redovisad.{% endif %}
+        {% endcall %}
+        {% call check(s.moms_saldo == 0, "info") %}
+          {% if s.moms_saldo > 0 %}Momsskuld {{ s.moms_saldo|se }} kr per 31/12 (normalt: sista periodens moms betalas nästa år).
+          {% elif s.moms_saldo < 0 %}Momsfordran {{ (-s.moms_saldo)|se }} kr per 31/12.
+          {% else %}Inga momssaldon kvar per 31/12.{% endif %}
+          <a href="/rapporter?vy=moms&ar={{ ar }}">Momsrapport</a>
+        {% endcall %}
+      </ul>
+    </div>
+  </section>
+
+  <section class="card steg-kort">
+    <div class="steg-nr">2</div>
+    <div class="steg-innehall">
+      <h2>Årets resultat</h2>
+      <table class="kompakt">
+        <tr><td>Resultat {{ ar }}</td><td class="num"><b class="{{ 'neg' if s.resultat < 0 }}">{{ s.resultat|se }} kr</b></td></tr>
+        <tr><td>Bokfört mot eget kapital</td><td class="num">{{ s.disponerat|se }} kr</td></tr>
+        <tr><td>Kvar att bokföra</td><td class="num"><b>{{ s.ej_bokfort|se }} kr</b></td></tr>
+      </table>
+      {% if s.ej_bokfort == 0 %}
+        <p class="ok" style="margin-top:.75rem">✓ Årets resultat är bokfört{% if s.disponerat %} ({{ s.disponerat|se }} kr, verifikation "Årets resultat {{ ar }}" per {{ ar }}-12-31){% endif %}.</p>
+      {% elif s.sparrat %}
+        <p class="error" style="margin-top:.75rem">Året är låst men resultatet är inte bokfört. Öppna året för att bokföra det.</p>
+      {% else %}
+      <form method="post" action="/bokslut/{{ ar }}/resultat" class="row" style="margin-top:.9rem"
+            hx-confirm="Bokför {{ s.ej_bokfort|se }} kr som årets {{ 'vinst' if s.ej_bokfort > 0 else 'förlust' }} per {{ ar }}-12-31?">
+        <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+        <label class="grow">Mot eget kapital-konto
+          <select name="kapital_konto">
+            {% for k in eget_konton %}<option value="{{ k.nummer }}" {{ 'selected' if k.nummer == forslag }}>{{ k.nummer }} {{ k.namn }}</option>{% endfor %}
+          </select>
+          <span class="hjalp">{% if org.foretagsform == 'ab' %}Aktiebolag: normalt 2098 (balanseras vid årsstämman).
+            {% elif org.foretagsform in ('ef', 'hb') %}Enskild firma/handelsbolag: normalt 2019 Årets resultat.
+            {% else %}Ange <a href="/organisations">företagsform</a> så föreslås rätt konto.{% endif %}</span>
+        </label>
+        <button type="submit" class="btn-primary">Bokför årets resultat</button>
+      </form>
+      <p class="hjalp">Bokförs som en verifikation per {{ ar }}-12-31: {{ 'debet' if s.ej_bokfort > 0 else 'kredit' }} 8999 Årets resultat mot valt konto. Resultaträkningen påverkas inte.</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="card steg-kort">
+    <div class="steg-nr">3</div>
+    <div class="steg-innehall">
+      <h2>Lås året</h2>
+      {% if s.sparrat %}
+        <p><b>{{ ar }} är låst.</b> Inga verifikationer kan bokföras, annulleras eller importeras med datum {{ ar }}.</p>
+        <form method="post" action="/bokslut/{{ ar }}/oppna"
+              hx-confirm="Öppna {{ ar }} igen? Gör det bara om du måste rätta något, och lås året igen efteråt.">
+          <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+          <button type="submit" class="btn btn-danger btn-sm">Öppna året igen</button>
+        </form>
+      {% else %}
+        <p>När året är låst går det inte att bokföra på det längre. Lås först när bokslutet är klart och resultatet bokfört.</p>
+        <form method="post" action="/bokslut/{{ ar }}/las" hx-confirm="Lås räkenskapsåret {{ ar }}?">
+          <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+          <button type="submit" class="btn-primary" {{ 'disabled' if s.ej_bokfort != 0 }}>Lås {{ ar }}</button>
+          {% if s.ej_bokfort != 0 %}<span class="muted small">Bokför årets resultat först.</span>{% endif %}
+        </form>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="card steg-kort">
+    <div class="steg-nr">4</div>
+    <div class="steg-innehall">
+      <h2>Ingående balans {{ ar + 1 }}</h2>
+      <p>Balanskontona (klass 1–2) förs över automatiskt: utgående balans {{ ar }} är ingående balans {{ ar + 1 }}. Det behövs ingen extra verifikation.</p>
+      <table class="kompakt">
+        <tr><td>Tillgångar</td><td class="num">{{ bal.summa_tillgangar|se }} kr</td></tr>
+        <tr><td>Eget kapital och skulder</td><td class="num">{{ bal.summa_ek_skulder|se }} kr</td></tr>
+      </table>
+      <p style="margin-top:.75rem"><a class="btn btn-sm" href="/rapporter?vy=balans&ar={{ ar + 1 }}">Balansräkning {{ ar + 1 }} med IB</a>
+        <a class="btn btn-sm" href="/rapporter?vy=balans&ar={{ ar }}">Balansräkning {{ ar }}</a></p>
+    </div>
+  </section>
+</div>
+{% endif %}
+{% endblock %}

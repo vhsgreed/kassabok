@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Konto och säkerhet · Saldoboken{% endblock %}
+{% block mainclass %}smal{% endblock %}
+{% block content %}
+<div class="sidhuvud"><div><h1>Konto och säkerhet</h1><div class="under">{{ user.email }}</div></div></div>
+
+<section class="card">
+  <div class="status-rad">
+    <h2>E-postadress</h2>
+    {% if user.email_verifierad %}<span class="etikett ok">Bekräftad</span>{% else %}<span class="etikett varn">Inte bekräftad</span>{% endif %}
+  </div>
+  {% if not user.email_verifierad %}
+  <p class="muted small">Vi behöver veta att adressen är din för att kunna skicka återställningslänkar. Du kan inte bjuda in andra förrän den är bekräftad.</p>
+  <form method="post" action="/konto/verifiera/skicka-igen">
+    <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+    <button type="submit" class="btn btn-sm">Skicka bekräftelselänken igen</button>
+  </form>
+  {% endif %}
+</section>
+
+<section class="card" id="losenord">
+  <h2>Byt lösenord</h2>
+  {% if error and fel_del == "losenord" %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" action="/konto/losenord" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+    <input type="email" name="username" value="{{ user.email }}" autocomplete="username" hidden>
+    <label>Nuvarande lösenord<input type="password" name="nuvarande" autocomplete="current-password" required></label>
+    <label>Nytt lösenord<input type="password" name="nytt" autocomplete="new-password" minlength="8" required>
+      <span class="hjalp">Minst 8 tecken. Alla andra inloggningar loggas ut när du byter.</span></label>
+    <label>Upprepa nytt lösenord<input type="password" name="nytt_igen" autocomplete="new-password" minlength="8" required></label>
+    <div class="form-fot"><button type="submit" class="btn-primary">Byt lösenord</button></div>
+  </form>
+  {% if user.losenord_andrat_at %}<p class="muted small">Senast bytt {{ user.losenord_andrat_at.strftime("%Y-%m-%d") }}.</p>{% endif %}
+</section>
+
+<section class="card" id="tvafaktor">
+  <div class="status-rad">
+    <h2>Tvåfaktorsinloggning</h2>
+    {% if user.har_tvafaktor %}<span class="etikett ok">Aktiverad</span>{% else %}<span class="etikett varn">Av</span>{% endif %}
+  </div>
+  {% if user.har_tvafaktor %}
+  <p class="muted small">Du loggar in med lösenord och en kod från autentiseringsappen. Aktiverad {{ user.totp_aktiverad_at.strftime("%Y-%m-%d") }}.
+    Du har <b>{{ kvar_koder }}</b> oanvända återställningskoder.</p>
+  {% if kvar_koder <= 3 %}<p class="error small">Få återställningskoder kvar. Skapa nya nedan.</p>{% endif %}
+
+  <details {% if error and fel_del == "koder" %}open{% endif %}>
+    <summary>Skapa nya återställningskoder</summary>
+    {% if error and fel_del == "koder" %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    <form method="post" action="/konto/2fa/nya-koder" class="stack" style="margin-top:.5rem">
+      <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+      <label>Kod från appen<input name="kod" class="kodfalt" inputmode="numeric" autocomplete="one-time-code" required></label>
+      <div><button type="submit" class="btn">Skapa nya koder</button>
+        <span class="muted small">De gamla slutar gälla.</span></div>
+    </form>
+  </details>
+
+  <details {% if error and fel_del == "avaktivera" %}open{% endif %} style="margin-top:.75rem">
+    <summary>Stäng av tvåfaktorsinloggning</summary>
+    {% if error and fel_del == "avaktivera" %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    <form method="post" action="/konto/2fa/avaktivera" class="stack" style="margin-top:.5rem">
+      <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+      <label>Lösenord<input type="password" name="losenord" autocomplete="current-password" required></label>
+      <label>Kod från appen eller en återställningskod<input name="kod" autocomplete="one-time-code" required></label>
+      <div><button type="submit" class="btn btn-danger">Stäng av</button></div>
+    </form>
+  </details>
+  {% else %}
+  <p class="muted small">Med tvåfaktor räcker det inte att någon kommer över ditt lösenord. Du behöver en autentiseringsapp i telefonen, till exempel Microsoft Authenticator, Google Authenticator eller 1Password.</p>
+  <form method="post" action="/konto/2fa/paborja">
+    <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+    <button type="submit" class="btn-primary">Aktivera tvåfaktor</button>
+  </form>
+  {% endif %}
+</section>
+
+<section class="card" id="sessioner">
+  <div class="status-rad">
+    <h2>Inloggade enheter</h2>
+    {% if sessioner|length > 1 %}
+    <form method="post" action="/konto/sessioner/avsluta-ovriga">
+      <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+      <button type="submit" class="btn btn-sm btn-danger">Logga ut alla andra</button>
+    </form>
+    {% endif %}
+  </div>
+  <div class="tabell-scroll" style="margin-top:.5rem">
+  <table>
+    <thead><tr><th>Enhet</th><th>IP</th><th>Inloggad</th><th>Senast aktiv</th><th></th></tr></thead>
+    <tbody>
+    {% for s in sessioner %}
+    <tr>
+      <td>{{ s.ua }}{% if s.denna %} <span class="etikett">Den här</span>{% endif %}</td>
+      <td>{{ s.ip }}</td>
+      <td>{{ s.skapad.strftime("%Y-%m-%d %H:%M") if s.skapad else "" }}</td>
+      <td>{{ s.senast.strftime("%Y-%m-%d %H:%M") if s.senast else "" }}</td>
+      <td>{% if not s.denna %}
+        <form method="post" action="/konto/sessioner/{{ s.handtag }}/avsluta" class="inline-form">
+          <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+          <button type="submit" class="btn-link small">Logga ut</button>
+        </form>{% endif %}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="muted small">Tiderna är i UTC. Ser du en enhet du inte känner igen: byt lösenord, då loggas alla andra ut.</p>
+</section>
+{% endblock %}

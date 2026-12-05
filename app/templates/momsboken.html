@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Momsboken: momsrapport på minuter, inte timmar{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Momsboken</h1>
+  <p class="lead">Momsrapporten som skriver sig själv. Bokför som vanligt, och Momsboken räknar ut in- och utgående moms, drar av och återför, och ger dig underlaget till momsdeklarationen. Inget extra arbete, inga excelflikar.</p>
+  <p><a class="btn btn-primary" href="/register">Börja använda Momsboken gratis</a></p>
+  <p><a href="/login">Redan användare? Logga in</a></p>
+</section>
+<section class="prosa">
+  <h2>Så fungerar det</h2>
+  <ul>
+    <li>Du bokför varje verifikation som vanligt. Momskontona (2611, 2615 och vänner) hanteras automatiskt när du anger momssats på raden.</li>
+    <li>Momsboken summerar perioden och visar ingående moms, utgående moms och saldot att betala eller få tillbaka.</li>
+    <li>Du väljer kvartals- eller månadsredovisning och exporterar underlaget när det är dags att deklarera.</li>
+  </ul>
+  <h2>Ingår gratis</h2>
+  <p>Momsrapporten ingår i alla nivåer, även gratisnivån. Vi tycker att moms är så grundläggande att den inte ska vara en betalfunktion.</p>
+  <h2>För vem</h2>
+  <p>Enskild firma, handelsbolag och AB som säljer tjänster eller varor i Sverige och vill slippa räkna moms för hand. Momsboken är en del av Saldoboken, bokföringen som håller sig enkel.</p>
+</section>
+{% endblock %}

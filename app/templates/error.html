@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · Saldoboken{% endblock %}
+{% block mainclass %}smal{% endblock %}
+{% block content %}
+<div class="card" style="text-align:center;padding:2.5rem 1.5rem">
+  <h1>{{ title }}</h1>
+  <p class="muted" style="margin-top:.5rem">{{ text }}</p>
+  <a class="btn btn-primary" href="/">Till startsidan</a>
+</div>
+{% endblock %}

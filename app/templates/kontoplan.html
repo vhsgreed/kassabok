@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Kontoplan · Saldoboken{% endblock %}
+{% block content %}
+<div class="sidhuvud">
+  <div>
+    <h1>Kontoplan</h1>
+    <div class="under">BAS-kontoplanen (urval) och företagets egna konton · <span id="kontoraknare">{{ konton|length }}</span> av {{ konton|length }} konton</div>
+  </div>
+  <div class="atgarder">
+    <input type="search" id="kontosok" value="{{ q }}" placeholder="Sök nummer eller namn" aria-label="Sök konto" style="min-width:16rem">
+  </div>
+</div>
+
+<div class="grid-2">
+  <section class="tabell-kort">
+    <div class="tabell-scroll">
+    <table class="hover" id="kontotabell">
+      <thead><tr><th>Nummer</th><th>Namn</th><th>Klass</th><th>Moms</th></tr></thead>
+      <tbody>
+      {% for k in konton %}
+      <tr id="k{{ k.nummer }}"><td class="nr">{{ k.nummer }}</td><td>{{ k.namn }}{% if k.organization_id %} <span class="chip-status mot">Eget</span>{% endif %}</td>
+        <td class="muted">{{ k.klass }}</td><td>{{ k.moms_sats ~ " %" if k.moms_sats is not none else "" }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Lägg till eget konto</h2>
+    <form method="post" action="/kontoplan" class="stack">
+      <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+      <label>Nummer<input name="nummer" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="t.ex. 6991"></label>
+      <label>Namn<input name="namn" required maxlength="200"></label>
+      <p class="hjalp">Kontot syns bara för ditt företag. Följ BAS-strukturen: första siffran är kontoklassen (1 tillgångar … 8 finansiella poster).</p>
+      <div><button type="submit" class="btn-primary">Lägg till</button></div>
+    </form>
+  </section>
+</div>
+{% endblock %}

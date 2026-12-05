@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Gratisprov: nyckeltal ur årsredovisningar · Saldoboken{% endblock %}
+{% block mainclass %}auth{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Nyckeltal från Bolagsverket — gratisprov</h1>
+  {% if tack %}
+  <p class="ok" role="status">Tack! Siffrorna kommer till din inkorg inom ett dygn.
+    Kolla skräpposten om du inte ser dem.</p>
+  {% else %}
+  <p>Jag hämtar inlämnade årsredovisningar från Bolagsverket och plockar ut
+    nyckeltalen ur dem — omsättning, rörelseresultat, resultat före skatt,
+    årets resultat, eget kapital, skulder, soliditet och aktiekapital. Riktiga
+    siffror ur de bokslut bolagen faktiskt lämnat in, inga uppskattningar.
+    Per organisationsnummer, som Excel.</p>
+  <p><strong>Skicka upp till 20 organisationsnummer</strong> — kunder, prospects,
+    vad som helst — så får du tillbaka siffrorna inom ett dygn, två till tre år
+    per bokslut. Kostnadsfritt, inget konto, inget abonnemang.</p>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" action="/nyckeltal" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label>Organisationsnummer (ett per rad, max 20)
+      <textarea name="orgnr" rows="6" required placeholder="556000-0000">{{ form.orgnr or '' }}</textarea></label>
+    <label>E-post
+      <input type="email" name="epost" value="{{ form.epost or '' }}" required autocomplete="email">
+      <span class="hjalp">Siffrorna skickas hit. Vi sparar adressen i 30 dagar och
+        delar den inte med någon — se <a href="/integritetspolicy" target="_blank" rel="noopener">integritetspolicyn</a>.</span></label>
+    <div class="hp" aria-hidden="true"><label>Webbplats<input name="webbplats" tabindex="-1" autocomplete="off"></label></div>
+    <button type="submit" class="btn-primary">Skicka och få mina nyckeltal</button>
+  </form>
+  {% endif %}
+</div>
+<p class="alt">Bygger du på något eget? Hör av dig till
+  <a href="mailto:karl@saldoboken.se">karl@saldoboken.se</a>.</p>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Aktivera tvåfaktor · Saldoboken{% endblock %}
+{% block mainclass %}smal{% endblock %}
+{% block content %}
+<div class="sidhuvud"><div>
+  <div class="brodsmula"><a href="/konto/sakerhet">Konto och säkerhet</a> /</div>
+  <h1>Aktivera tvåfaktor</h1></div></div>
+<section class="card">
+  <ol class="stack" style="padding-left:1.2rem">
+    <li>Öppna autentiseringsappen i telefonen och välj att lägga till ett konto.</li>
+    <li>Skanna QR-koden. Går det inte kan du skriva in nyckeln för hand.</li>
+    <li>Skriv in den sexsiffriga koden som appen visar.</li>
+  </ol>
+  <div class="qr-ruta" style="margin-top:1rem">
+    {{ qr|safe }}
+    <div style="flex:1 1 14rem">
+      <p class="small muted">Nyckel för manuell inmatning (tidsbaserad, 6 siffror):</p>
+      <div class="hemlighet">{{ hemlighet }}</div>
+      {% if error %}<p class="error" role="alert" style="margin-top:1rem">{{ error }}</p>{% endif %}
+      <form method="post" action="/konto/2fa/aktivera" class="stack" style="margin-top:1rem">
+        <input type="hidden" name="csrf_token" value="{{ session_data.csrf }}">
+        <label>Kod från appen<input name="kod" class="kodfalt" inputmode="numeric" autocomplete="one-time-code"
+          maxlength="7" required autofocus></label>
+        <div><button type="submit" class="btn-primary">Aktivera</button></div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
